@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigiVaardig+ | ROC van Amsterdam – Keuzedeel Digitale Vaardigheden Gevorderd</title>
+<style>
+  /* =========================================================
+     ROC VAN AMSTERDAM – HUISSTIJL
+     Primair: rood Pantone 185 (#E4002B) + wit + zwart
+     Aanvullend: lichtgrijs voor vlakken, donkergrijs voor tekst
+     ========================================================= */
+  :root{
+    --rocva-red:#E4002B;
+    --rocva-red-dark:#B30022;
+    --rocva-red-light:#FFE5EA;
+    --rocva-black:#1A1A1A;
+    --rocva-white:#FFFFFF;
+    --rocva-grey-50:#F7F7F8;
+    --rocva-grey-100:#EFEFF1;
+    --rocva-grey-200:#DEDEE3;
+    --rocva-grey-400:#9A9AA3;
+    --rocva-grey-600:#5C5C66;
+    --rocva-grey-800:#2B2B33;
+    --green:#0A8754;
+    --green-light:#E7F5EE;
+    --orange:#F2A900;
+    --orange-light:#FFF4D6;
+    --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
+    --radius:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--rocva-black);background:var(--rocva-grey-50);
+    -webkit-font-smoothing:antialiased;line-height:1.5;font-size:15px;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  a{color:var(--rocva-red);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ====== ROCVA LOGO (twee blokken: wit + rood) ====== */
+  .rocva-logo{display:inline-block;height:42px}
+  .rocva-logo img{height:100%;width:auto;display:block;border-radius:4px}
+  .rocva-logo.small{height:36px}
+  .rocva-logo.large{height:60px}
+  .platform-tag{display:inline-block;background:var(--rocva-red);color:#fff;padding:4px 10px;border-radius:4px;font-weight:700;font-size:11px;letter-spacing:.5px;margin-left:8px;vertical-align:middle}
+
+  /* ====== LOGIN SCHERM ====== */
+  .login-screen{
+    position:fixed;inset:0;background:linear-gradient(135deg,var(--rocva-red) 0%,#8C0019 100%);
+    display:flex;align-items:center;justify-content:center;z-index:100;padding:20px
+  }
+  .login-card{
+    background:#fff;border-radius:14px;width:100%;max-width:420px;padding:36px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3)
+  }
+  .login-card .rocva-logo{margin-bottom:24px}
+  .login-card h1{font-size:24px;margin-bottom:6px}
+  .login-card .sub{color:var(--rocva-grey-600);font-size:14px;margin-bottom:24px}
+  .login-card label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;margin-top:14px}
+  .login-card input{
+    width:100%;padding:11px 12px;border:1px solid var(--rocva-grey-200);
+    border-radius:8px;font-size:14px;transition:border-color .15s
+  }
+  .login-card input:focus{outline:none;border-color:var(--rocva-red)}
+  .btn{
+    background:var(--rocva-red);color:#fff;padding:12px 18px;border-radius:8px;
+    font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;
+    transition:background .15s
+  }
+  .btn:hover{background:var(--rocva-red-dark)}
+  .btn-block{width:100%;justify-content:center;margin-top:18px}
+  .btn-secondary{background:#fff;color:var(--rocva-black);border:1px solid var(--rocva-grey-200)}
+  .btn-secondary:hover{background:var(--rocva-grey-50)}
+  .btn-ghost{background:transparent;color:var(--rocva-grey-600);padding:8px 12px}
+  .btn-ghost:hover{background:var(--rocva-grey-100);color:var(--rocva-black)}
+  .login-card .demo{margin-top:16px;padding:10px 12px;background:var(--rocva-grey-50);border-radius:8px;font-size:12px;color:var(--rocva-grey-600)}
+  .login-card .demo b{color:var(--rocva-black)}
+
+  /* ====== APP LAYOUT ====== */
+  .app{display:none;min-height:100vh}
+  .app.active{display:flex}
+  .sidebar{
+    width:280px;background:#fff;border-right:1px solid var(--rocva-grey-200);
+    display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0
+  }
+  .sidebar .topbar{padding:18px;border-bottom:1px solid var(--rocva-grey-200);display:flex;align-items:center;gap:10px}
+  .sidebar nav{flex:1;overflow-y:auto;padding:14px 10px}
+  .sidebar .navbtn{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    padding:10px 12px;border-radius:8px;font-size:14px;color:var(--rocva-grey-800);
+    margin-bottom:2px
+  }
+  .sidebar .navbtn:hover{background:var(--rocva-grey-100)}
+  .sidebar .navbtn.active{background:var(--rocva-red-light);color:var(--rocva-red);font-weight:600}
+  .sidebar .navbtn .ico{width:18px;height:18px;flex-shrink:0}
+  .sidebar .blok-label{
+    font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--rocva-grey-400);
+    padding:14px 12px 6px;font-weight:700
+  }
+  .sidebar .userbox{padding:14px;border-top:1px solid var(--rocva-grey-200);display:flex;align-items:center;gap:10px}
+  .avatar{width:34px;height:34px;border-radius:50%;background:var(--rocva-red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .header{
+    background:#fff;border-bottom:1px solid var(--rocva-grey-200);padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:10
+  }
+  .header h2{font-size:18px}
+  .header .crumbs{color:var(--rocva-grey-600);font-size:13px}
+  .content{padding:28px;max-width:1100px;width:100%;margin:0 auto}
+
+  /* ====== DASHBOARD ====== */
+  .hero{
+    background:linear-gradient(120deg,var(--rocva-red) 0%,#A80020 100%);
+    color:#fff;border-radius:14px;padding:28px;margin-bottom:24px;position:relative;overflow:hidden
+  }
+  .hero::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;
+    background:rgba(255,255,255,.08);border-radius:50%
+  }
+  .hero h1{font-size:26px;margin-bottom:6px;position:relative;z-index:1}
+  .hero p{opacity:.9;max-width:600px;position:relative;z-index:1}
+  .hero .stats{display:flex;gap:24px;margin-top:18px;flex-wrap:wrap;position:relative;z-index:1}
+  .hero .stat{background:rgba(255,255,255,.15);padding:10px 14px;border-radius:8px;backdrop-filter:blur(4px)}
+  .hero .stat b{display:block;font-size:22px;font-weight:700}
+  .hero .stat span{font-size:12px;opacity:.85}
+
+  .blok-section{margin-bottom:32px}
+  .blok-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .blok-header h2{font-size:18px}
+  .blok-header .progress-mini{display:flex;align-items:center;gap:10px;color:var(--rocva-grey-600);font-size:13px}
+  .progress-bar{width:120px;height:6px;background:var(--rocva-grey-200);border-radius:99px;overflow:hidden}
+  .progress-bar .fill{height:100%;background:var(--rocva-red);transition:width .3s}
+
+  .lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .lesson-card{
+    background:#fff;border:1px solid var(--rocva-grey-200);border-radius:12px;
+    padding:18px;cursor:pointer;transition:all .15s;position:relative;display:flex;flex-direction:column
+  }
+  .lesson-card:hover{border-color:var(--rocva-red);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .lesson-card .num{
+    position:absolute;top:14px;right:14px;background:var(--rocva-grey-100);
+    color:var(--rocva-grey-600);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px
+  }
+  .lesson-card .ico-big{width:38px;height:38px;border-radius:8px;background:var(--rocva-red-light);color:var(--rocva-red);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .lesson-card h3{font-size:15px;margin-bottom:6px;line-height:1.3;padding-right:36px}
+  .lesson-card .desc{font-size:13px;color:var(--rocva-grey-600);margin-bottom:12px;flex:1}
+  .lesson-card .meta{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--rocva-grey-600)}
+  .lesson-card .meta .dot{width:4px;height:4px;background:var(--rocva-grey-400);border-radius:50%}
+  .lesson-card.done .ico-big{background:var(--green-light);color:var(--green)}
+  .lesson-card.done .num{background:var(--green-light);color:var(--green)}
+  .lesson-card.done::before{
+    content:"✓";position:absolute;top:14px;left:14px;background:var(--green);color:#fff;
+    width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700
+  }
+
+  /* ====== LESSON VIEW ====== */
+  .lesson-hero{
+    background:#fff;border:1px solid var(--rocva-grey-200);border-left:5px solid var(--rocva-red);
+    border-radius:12px;padding:22px 24px;margin-bottom:20px
+  }
+  .lesson-hero .label{
+    display:inline-block;background:var(--rocva-red-light);color:var(--rocva-red);
+    font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+    padding:3px 8px;border-radius:4px;margin-bottom:10px
+  }
+  .lesson-hero h1{font-size:24px;margin-bottom:10px}
+  .lesson-hero .meta-row{display:flex;gap:18px;flex-wrap:wrap;color:var(--rocva-grey-600);font-size:13px;margin-top:14px}
+  .lesson-hero .meta-row span{display:flex;align-items:center;gap:6px}
+
+  .section-card{
+    background:#fff;border:1px solid var(--rocva-grey-200);border-radius:12px;
+    margin-bottom:18px;overflow:hidden
+  }
+  .section-card .head{
+    padding:16px 22px;border-bottom:1px solid var(--rocva-grey-200);
+    display:flex;align-items:center;gap:12px;background:var(--rocva-grey-50)
+  }
+  .section-card .head .badge{
+    width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:14px;color:#fff;background:var(--rocva-red);flex-shrink:0
+  }
+  .section-card .head h2{font-size:16px;flex:1}
+  .section-card .head .time{font-size:12px;color:var(--rocva-grey-600);background:#fff;padding:3px 8px;border-radius:99px;border:1px solid var(--rocva-grey-200)}
+  .section-card .body{padding:22px}
+
+  /* startactiviteit */
+  .start-card{padding:18px;background:var(--orange-light);border-left:4px solid var(--orange);border-radius:8px;margin-bottom:14px}
+  .start-card h4{margin-bottom:8px;font-size:15px}
+  .start-card p{font-size:14px;line-height:1.55}
+  .quiz{background:var(--rocva-grey-50);border:1px solid var(--rocva-grey-200);border-radius:10px;padding:16px;margin-top:14px}
+  .quiz .q{font-weight:600;margin-bottom:12px;font-size:14px}
+  .quiz .opts{display:flex;flex-direction:column;gap:8px}
+  .quiz .opt{
+    padding:10px 14px;background:#fff;border:1.5px solid var(--rocva-grey-200);border-radius:8px;
+    text-align:left;font-size:14px;cursor:pointer;transition:all .15s
+  }
+  .quiz .opt:hover{border-color:var(--rocva-red)}
+  .quiz .opt.correct{background:var(--green-light);border-color:var(--green);color:var(--green)}
+  .quiz .opt.wrong{background:#FFEAEC;border-color:var(--rocva-red);color:var(--rocva-red)}
+  .quiz .opt.disabled{cursor:not-allowed;opacity:.7}
+  .quiz .feedback{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:13px;display:none}
+  .quiz .feedback.show{display:block}
+  .quiz .feedback.ok{background:var(--green-light);color:#0a5736}
+  .quiz .feedback.no{background:#FFEAEC;color:#7a0017}
+
+  /* opdrachten */
+  .task{
+    border:1px solid var(--rocva-grey-200);border-radius:10px;margin-bottom:14px;
+    overflow:hidden;background:#fff
+  }
+  .task .task-head{
+    padding:14px 18px;background:linear-gradient(180deg,#fff 0%,var(--rocva-grey-50) 100%);
+    border-bottom:1px solid var(--rocva-grey-200);display:flex;align-items:center;justify-content:space-between;gap:12px
+  }
+  .task .task-head h3{font-size:15px;display:flex;align-items:center;gap:10px}
+  .task .task-head h3 .tnum{
+    background:var(--rocva-red);color:#fff;width:24px;height:24px;border-radius:6px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700
+  }
+  .task .task-body{padding:18px;font-size:14px}
+  .task .task-context{font-style:italic;color:var(--rocva-grey-600);margin-bottom:12px;padding-left:12px;border-left:3px solid var(--rocva-grey-200)}
+  .task h4.sub{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--rocva-grey-600);margin:14px 0 8px;font-weight:700}
+  .task ol.steps{padding-left:0;list-style:none;counter-reset:step}
+  .task ol.steps li{
+    counter-increment:step;padding:8px 12px 8px 36px;position:relative;
+    background:var(--rocva-grey-50);border-radius:6px;margin-bottom:6px;font-size:14px
+  }
+  .task ol.steps li::before{
+    content:counter(step);position:absolute;left:10px;top:50%;transform:translateY(-50%);
+    background:var(--rocva-red);color:#fff;width:20px;height:20px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700
+  }
+  .task .result{
+    background:var(--green-light);border-left:4px solid var(--green);padding:10px 14px;
+    border-radius:6px;margin-top:12px;font-size:13px
+  }
+  .task .result b{color:#0a5736}
+  .task .examtip{
+    background:#FFF8E1;border-left:4px solid var(--orange);padding:10px 14px;
+    border-radius:6px;margin-top:10px;font-size:13px;display:flex;gap:10px;align-items:flex-start
+  }
+  .task .examtip .ico{flex-shrink:0;font-size:18px}
+  .task .examtip b{color:#7a5300;display:block;margin-bottom:2px}
+  .task .toetsterm{display:inline-block;font-size:11px;background:var(--rocva-grey-100);color:var(--rocva-grey-600);padding:2px 8px;border-radius:99px;font-weight:600;margin-left:8px}
+
+  /* checklist */
+  .checklist{margin-top:14px}
+  .checkitem{
+    display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:6px;
+    cursor:pointer;transition:background .15s;font-size:14px
+  }
+  .checkitem:hover{background:var(--rocva-grey-50)}
+  .checkitem input{margin-top:2px;width:16px;height:16px;accent-color:var(--rocva-red);cursor:pointer;flex-shrink:0}
+  .checkitem input:checked+span{text-decoration:line-through;color:var(--rocva-grey-400)}
+
+  /* upload */
+  .upload-zone{
+    border:2px dashed var(--rocva-grey-200);border-radius:8px;padding:18px;text-align:center;
+    color:var(--rocva-grey-600);font-size:13px;cursor:pointer;transition:all .15s;margin-top:10px
+  }
+  .upload-zone:hover{border-color:var(--rocva-red);background:var(--rocva-red-light)}
+  .upload-zone.dragover{border-color:var(--rocva-red);background:var(--rocva-red-light);transform:scale(1.02)}
+  .upload-zone.uploaded{border-color:var(--green);background:var(--green-light);color:var(--green);border-style:solid}
+  .upload-zone .ico{font-size:24px;display:block;margin-bottom:6px}
+
+  /* reflectie */
+  .reflect-q{margin-bottom:14px}
+  .reflect-q label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}
+  .reflect-q textarea{
+    width:100%;padding:10px 12px;border:1px solid var(--rocva-grey-200);border-radius:8px;
+    font-family:inherit;font-size:14px;resize:vertical;min-height:64px
+  }
+  .reflect-q textarea:focus{outline:none;border-color:var(--rocva-red)}
+
+  .self-rating{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .self-rating button{
+    padding:8px 14px;border:1.5px solid var(--rocva-grey-200);background:#fff;border-radius:99px;
+    font-size:13px;font-weight:600;color:var(--rocva-grey-600)
+  }
+  .self-rating button:hover{border-color:var(--rocva-red)}
+  .self-rating button.active{background:var(--rocva-red);color:#fff;border-color:var(--rocva-red)}
+
+  /* footer / nav */
+  .lesson-nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--rocva-grey-200)}
+  .complete-banner{
+    background:linear-gradient(120deg,var(--green) 0%,#0d6b44 100%);color:#fff;padding:18px 22px;
+    border-radius:12px;margin-top:20px;display:flex;align-items:center;gap:14px
+  }
+  .complete-banner .ico{font-size:32px}
+  .complete-banner h3{font-size:16px;margin-bottom:4px}
+
+  /* Examenbank pagina */
+  .exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .exam-card{background:#fff;border:1px solid var(--rocva-grey-200);border-radius:12px;padding:18px}
+  .exam-card h3{font-size:15px;margin-bottom:8px}
+  .exam-card .desc{font-size:13px;color:var(--rocva-grey-600);margin-bottom:14px}
+  .toetsterm-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--rocva-grey-200);font-size:13px}
+  .toetsterm-table th,.toetsterm-table td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--rocva-grey-100)}
+  .toetsterm-table th{background:var(--rocva-grey-50);font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--rocva-grey-600)}
+  .toetsterm-table tr:last-child td{border-bottom:none}
+  .toetsterm-table .pill{display:inline-block;padding:2px 8px;background:var(--rocva-red-light);color:var(--rocva-red);border-radius:99px;font-weight:600;font-size:11px}
+
+  /* Docent dashboard */
+  .docent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px}
+  .stat-card{background:#fff;border:1px solid var(--rocva-grey-200);border-radius:12px;padding:18px}
+  .stat-card .label{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--rocva-grey-600);margin-bottom:6px}
+  .stat-card .value{font-size:26px;font-weight:700;color:var(--rocva-red)}
+  .stat-card .sub{font-size:12px;color:var(--rocva-grey-600);margin-top:4px}
+
+  /* Responsive */
+  @media (max-width:880px){
+    .sidebar{position:fixed;left:-280px;z-index:50;transition:left .25s;box-shadow:0 0 30px rgba(0,0,0,.2)}
+    .sidebar.open{left:0}
+    .menu-toggle{display:inline-flex !important}
+    .content{padding:18px}
+    .header{padding:12px 18px}
+    .hero{padding:20px}
+    .hero h1{font-size:20px}
+  }
+  .menu-toggle{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:var(--rocva-grey-100)}
+  .backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40}
+  .backdrop.show{display:block}
+
+  /* utility */
+  .row{display:flex;align-items:center;gap:10px}
+  .grow{flex:1}
+  .hidden{display:none !important}
+  .examtag{display:inline-block;background:var(--orange-light);color:#7a5300;font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px}
+
+  /* ====== SMARTBOARD MODUS ====== */
+  body.smartboard .content{font-size:18px;line-height:1.7}
+  body.smartboard .content h2{font-size:28px}
+  body.smartboard .content h3{font-size:22px}
+  body.smartboard .content .task{padding:24px}
+  body.smartboard .content .steps li{font-size:18px;padding:8px 0}
+  body.smartboard .content .quiz .q{font-size:20px}
+  body.smartboard .content .quiz .opt{font-size:18px;padding:14px 18px}
+  body.smartboard .content .feedback{font-size:17px}
+  body.smartboard .sidebar{display:none !important}
+  body.smartboard .main{margin-left:0 !important}
+  body.smartboard .header{padding-left:20px}
+  .sb-toggle{background:none;border:1px solid var(--rocva-grey-300);border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;color:var(--rocva-grey-600);display:flex;align-items:center;gap:4px}
+  .sb-toggle:hover{background:var(--rocva-grey-50)}
+  body.smartboard .sb-toggle{background:var(--rocva-red);color:white;border-color:var(--rocva-red)}
+
+</style>
+</head>
+<body>
+
+<!-- ============ WELKOM / START SCHERM ============ -->
+<div id="login" class="login-screen">
+  <div class="login-card" style="max-width:480px">
+    <div class="rocva-logo" style="height:40px;margin-bottom:16px">
+      <img src="data:image/jpeg;base64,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" alt="ROC van Amsterdam" style="height:100%;width:auto">
+    </div>
+    <div style="background:linear-gradient(135deg,var(--rocva-red),var(--rocva-red-dark));padding:28px 24px;border-radius:12px;color:white;margin-bottom:20px;text-align:center">
+      <div style="font-size:32px;font-weight:900;line-height:1.1;margin-bottom:4px">DigiVaardig+</div>
+      <div style="font-size:13px;opacity:.85">Keuzedeel Digitale Vaardigheden Gevorderd &middot; K0023 &middot; mbo 3/4</div>
+    </div>
+    <p style="font-size:13px;color:var(--rocva-grey-600);margin-bottom:16px;text-align:center">
+      Word de baas over Word, Excel, PowerPoint, internet en AI.<br>
+      20 lessen &middot; doe-opdrachten &middot; oefenexamen &middot; examentips
+    </p>
+    <label>Jouw naam (voor- en achternaam)</label>
+    <input id="loginUser" type="text" placeholder="bv. Fatima El Amrani" autofocus>
+    <button class="btn btn-block" onclick="doLogin()" style="margin-top:8px">Start met leren</button>
+    <p style="font-size:10px;color:var(--rocva-grey-500);margin-top:16px;text-align:center;line-height:1.5">
+      Jouw voortgang wordt lokaal opgeslagen in deze browser.<br>
+      Bestanden inleveren doe je via <b>Google Classroom</b>.<br><br>
+      <span style="opacity:.7">Ontworpen door Sergio Saman, MEd. &middot; ROC van Amsterdam</span>
+    </p>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div class="app" id="app">
+
+  <div class="backdrop" id="backdrop" onclick="closeMenu()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="topbar">
+      <div class="rocva-logo small">
+        <img src="data:image/jpeg;base64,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" alt="ROC van Amsterdam">
+        <span class="platform-tag">DIGIVAARDIG+</span>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+    <div style="padding:8px 14px;border-top:1px solid var(--rocva-grey-200);font-size:9px;color:var(--rocva-grey-500);text-align:center;line-height:1.4">
+      Ontworpen door<br><b>Sergio Saman, MEd.</b><br>ROC van Amsterdam
+    </div>
+    <div class="userbox">
+      <div class="avatar" id="userAvatar">D</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600;font-size:13px" id="userName">Demo Student</div>
+        <div style="font-size:11px;color:var(--rocva-grey-600)">Niveau 4 · MBO</div>
+      </div>
+      <button class="btn-ghost" onclick="logout()" title="Uitloggen">↪</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="header">
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <div class="grow">
+        <div class="crumbs" id="crumbs">Dashboard</div>
+        <h2 id="pageTitle">Dashboard</h2>
+      </div>
+      <button class="sb-toggle" onclick="document.body.classList.toggle('smartboard')" title="Smartboard-modus voor klassikaal gebruik">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
+        Smartboard
+      </button>
+      <button class="btn-secondary btn" onclick="showView('docent')" style="font-size:13px;padding:8px 12px">👨‍🏫 Docent</button>
+    </header>
+
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   LESDATA – ALLE 16 LESSEN (gekoppeld aan toetstermen exam)
+   ========================================================= */
+const LESSONS = [
+/* ============ BLOK 1 – BASIS ============ */
+{
+  id:1,blok:1,titel:"Hardware, software & ergonomie",
+  icon:"🖥️",
+  korte:"Begrijp hoe een computer werkt en hoe je gezond achter het scherm zit.",
+  toetstermen:["1.1","1.2","1.3"],
+  duur:55,
+  overzicht:{
+    wat:"Je leert de belangrijkste begrippen rond hardware (CPU, RAM, opslag), besturingssystemen en mobiele apparaten. Je herkent functietoetsen en sneltoetsen, en kunt beoordelen of een werkplek ergonomisch is ingericht.",
+    kunnen:[
+      "Begrippen als CPU, RAM, SSD, OS en cloud uitleggen",
+      "De belangrijkste sneltoetsen (Ctrl+C/V/Z, F-toetsen) gebruiken",
+      "Een werkplek beoordelen op ergonomie (stoel, scherm, pols)"
+    ]
+  },
+  start:{
+    titel:"Welke werkplek is ergonomisch fout?",
+    tekst:"Op het scherm zie je drie foto's van werkplekken. Eén persoon zit te laag, één heeft het scherm te dichtbij en één zit perfect. Welke is goed?",
+    quiz:{
+      vraag:"Wat is de beste hoogte van een beeldscherm?",
+      opts:["Iets boven ooghoogte","Bovenkant scherm op ooghoogte","Helemaal op tafelhoogte","Maakt niet uit"],
+      correct:1,
+      uitleg:"De bovenkant van het scherm hoort op ooghoogte. Zo houd je je nek recht en voorkom je klachten."
+    }
+  },
+  taken:[
+    {
+      titel:"Hardware-bingo",
+      toetsterm:"1.1",
+      context:"In het examen krijg je begrippen over hardware. Ze moeten je niet meer afschrikken.",
+      stappen:[
+        "Open een leeg Wordbestand",
+        "Maak een tabel van 2 kolommen × 6 rijen",
+        "Schrijf links: CPU, RAM, SSD/HDD, GPU, Cloud, Besturingssysteem",
+        "Schrijf rechts in eigen woorden wat het is (max 1 zin)",
+        "Sla op als 'Hardware_jouwnaam.docx'"
+      ],
+      resultaat:"Een Wordbestand met 6 begrippen + jouw eigen uitleg.",
+      examtip:"In het examen krijg je vragen als: 'Wat is de functie van X?'. Hoe vaker je de begrippen in eigen woorden opschrijft, hoe sneller je ze herkent."
+    },
+    {
+      titel:"Sneltoetsen-sprint",
+      toetsterm:"1.3",
+      context:"In het examen wordt vaak gevraagd wat een toetscombinatie doet (bv. CTRL+Z).",
+      stappen:[
+        "Open een leeg Wordbestand",
+        "Typ deze 5 zinnen achter elkaar (kies zelf)",
+        "Gebruik ALLEEN sneltoetsen voor: alles selecteren (Ctrl+A), kopiëren (Ctrl+C), ongedaan maken (Ctrl+Z), opnieuw (Ctrl+Y), opslaan (Ctrl+S)",
+        "Zet onder elke handeling welke sneltoets je gebruikte",
+        "Sla op als 'Sneltoetsen_jouwnaam.docx'"
+      ],
+      resultaat:"Document met 5 zinnen + onderaan de gebruikte sneltoetsen.",
+      examtip:"Onthoud minimaal: Ctrl+C kopiëren · Ctrl+V plakken · Ctrl+X knippen · Ctrl+Z ongedaan · Ctrl+S opslaan · F12 'opslaan als' · F1 help."
+    },
+    {
+      titel:"Ergonomie-check op je eigen werkplek",
+      toetsterm:"1.2",
+      context:"Je krijgt op het examen een afbeelding van een werkplek. Je moet beoordelen of het ergonomisch klopt.",
+      stappen:[
+        "Vraag iemand een foto van je werkplek te maken (van zijkant)",
+        "Doorloop de checklist hieronder",
+        "Schrijf onder de foto wat je hebt aangepast",
+        "Upload foto + tekst in een Wordbestand"
+      ],
+      resultaat:"Document met 1 foto van je werkplek + 3 verbeterpunten.",
+      examtip:"Let in examenfoto's vooral op: polshoek (recht!), schermhoogte (bovenkant ooghoogte), afstand scherm (armlengte), voeten (plat op grond).",
+      checklist:[
+        "Bovenkant scherm op ooghoogte",
+        "Onderarmen en bovenbenen horizontaal",
+        "Polsen recht (niet geknikt) bij muisgebruik",
+        "Voeten plat op de grond of op een voetensteun",
+        "Scherm op armlengte afstand"
+      ]
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welk hardwarebegrip vond je het lastigst?",
+      "Welke sneltoets ga jij vanaf nu écht gebruiken?",
+      "Wat ga je morgen aanpassen aan je eigen werkplek?"
+    ]
+  }
+},
+{
+  id:2,blok:1,titel:"Veilig digitaal werken",
+  icon:"🛡️",
+  korte:"Herken phishing, virussen en andere gevaren. Bescherm je computer.",
+  toetstermen:["3.1","3.4"],
+  duur:55,
+  overzicht:{
+    wat:"Je leert wat firewall, virus, ransomware, spyware, https en social engineering betekenen. Je oefent met phishing-berichten herkennen.",
+    kunnen:[
+      "Herkennen of een bericht phishing is",
+      "Uitleggen wat firewall, virus en ransomware doen",
+      "Het verschil zien tussen een veilige (https) en onveilige website"
+    ]
+  },
+  start:{
+    titel:"Echt of phishing?",
+    tekst:"Je krijgt een Tikkie via WhatsApp van een nummer dat je niet kent: 'Maak 1 cent over zodat ik weet dat je betrouwbaar bent.' Wat doe je?",
+    quiz:{
+      vraag:"Wat is de belangrijkste functie van een firewall?",
+      opts:[
+        "Detecteert en verwijdert schadelijke software",
+        "Versleutelt bestanden op je computer",
+        "Voert warmte af van je computer",
+        "Voorkomt ongeautoriseerde toegang tot een netwerk"
+      ],
+      correct:3,
+      uitleg:"Een firewall blokkeert ongewenste verbindingen van/naar je netwerk. Het is geen virusscanner."
+    }
+  },
+  taken:[
+    {
+      titel:"Phishing-detective",
+      toetsterm:"3.4",
+      context:"Op het examen krijg je een afbeelding (e-mail, sms, WhatsApp) en moet je beoordelen of het phishing is.",
+      stappen:[
+        "Open een leeg Wordbestand",
+        "Bekijk de 4 voorbeeldberichten hieronder (in je map of op het bord)",
+        "Schrijf per bericht: phishing JA/NEE + minimaal 2 redenen waarom",
+        "Sla op als 'Phishing_jouwnaam.docx'"
+      ],
+      resultaat:"Document met 4 oordelen + onderbouwing per bericht.",
+      examtip:"Phishing-signalen: vreemde afzender · spelfouten · vraag om persoonsgegevens · druk/urgentie ('NU betalen!') · vreemde link (let op het echte adres)."
+    },
+    {
+      titel:"Begrippenkaart veiligheid",
+      toetsterm:"3.1",
+      context:"In het examen worden begrippen door elkaar gegooid. Wie ze kent, scoort snel.",
+      stappen:[
+        "Maak een Wordtabel met 2 kolommen",
+        "Vul links in: firewall, spam, phishing, virus, ransomware, spyware, https, DigiD, social engineering, AVG",
+        "Vul rechts in eigen woorden wat het is (1 zin)",
+        "Sla op als 'Beveiliging_jouwnaam.docx'"
+      ],
+      resultaat:"Beknopte begrippenkaart met 10 termen.",
+      examtip:"Kort onderscheid: virus = besmet bestanden · ransomware = gijzelt je bestanden tot je betaalt · spyware = bespioneert wat je doet · phishing = mensen oplichten via berichten."
+    },
+    {
+      titel:"Mini-quiz: 5 vragen veiligheid",
+      toetsterm:"3.1 / 3.4",
+      context:"Direct toepassen wat je geleerd hebt.",
+      stappen:[
+        "Open de mini-quiz hieronder",
+        "Beantwoord alle vragen",
+        "Schrijf je score in je reflectie"
+      ],
+      resultaat:"Score van minimaal 4/5.",
+      examtip:"Lees op het examen elke optie HELEMAAL voor je antwoordt. Soms staat één woordje verschil tussen de opties.",
+      miniquiz:[
+        {q:"Wat is ransomware?",opts:["Een programma dat je computer afkoelt","Software die je bestanden gijzelt voor losgeld","Een sterke firewall","Een soort virusscanner"],correct:1},
+        {q:"Wat betekent het slotje (https) in je browser?",opts:["De site is altijd echt","De verbinding is versleuteld","De site is van de overheid","De site heeft geen cookies"],correct:1},
+        {q:"Wat is social engineering?",opts:["Mensen manipuleren om informatie los te krijgen","Een nieuw soort virus","Online vriendschappen sluiten","Een sociaal mediaplatform"],correct:0}
+      ]
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welk veiligheidsbegrip kende je nog niet?",
+      "Welke 'rode vlag' bij phishing onthoud je goed?",
+      "Wat ga je doen als je morgen een verdachte mail krijgt?"
+    ]
+  }
+},
+{
+  id:3,blok:1,titel:"AVG, privacy & sterke wachtwoorden",
+  icon:"🔐",
+  korte:"Wat mag wel en niet met persoonsgegevens? En hoe maak je een sterk wachtwoord?",
+  toetstermen:["3.2","3.3"],
+  duur:55,
+  overzicht:{
+    wat:"De AVG bepaalt wat organisaties met je gegevens mogen. Je leert wat persoonsgegevens en bijzondere persoonsgegevens zijn, en je oefent met sterke wachtwoorden.",
+    kunnen:[
+      "Beoordelen of gegevens vastgelegd of verstrekt mogen worden",
+      "Het verschil zien tussen persoonsgegevens en bijzondere persoonsgegevens",
+      "Een sterk wachtwoord maken op basis van eisen"
+    ]
+  },
+  start:{
+    titel:"Mag de sportschool dit?",
+    tekst:"Je nieuwe sportschool vraagt: naam, geboortedatum, BSN, gezondheidsgegevens en een pasfoto. Welke mag de school NIET vragen?",
+    quiz:{
+      vraag:"Wanneer mag je volgens de AVG foto's met andere mensen op een openbaar account posten?",
+      opts:[
+        "Als de foto's voor eigen gebruik zijn",
+        "Als je ze na een maand verwijdert",
+        "Als je ze zelf hebt gemaakt",
+        "Als je toestemming hebt van de mensen op de foto"
+      ],
+      correct:3,
+      uitleg:"AVG: voor herkenbare personen heb je toestemming nodig vóór je een foto deelt. Zelf maken of weer weghalen is niet genoeg."
+    }
+  },
+  taken:[
+    {
+      titel:"Scenario-analyse persoonsgegevens",
+      toetsterm:"3.2",
+      context:"Op het examen krijg je een situatie (sportschool, webshop) en moet je oordelen welke gegevens mogen.",
+      stappen:[
+        "Lees het scenario hieronder (sportschool / webshop / werkgever)",
+        "Maak een tabel: gegeven | mag opgevragen worden? | reden",
+        "Markeer bijzondere persoonsgegevens (bv. medisch, religie, BSN)",
+        "Sla op als 'AVG_jouwnaam.docx'"
+      ],
+      resultaat:"Tabel met minimaal 6 gegevens, met oordeel + onderbouwing.",
+      examtip:"Bijzondere persoonsgegevens (gezondheid, ras, religie, BSN, biometrisch) mogen alleen in heel bijzondere gevallen worden gevraagd. Bij twijfel: NEE."
+    },
+    {
+      titel:"Bouw een wachtwoord-monster",
+      toetsterm:"3.3",
+      context:"Op het examen krijg je eisen ('minstens 12 tekens, 1 hoofdletter, 1 cijfer, 1 leesteken') en moet je er één maken.",
+      stappen:[
+        "Bedenk een zin die je makkelijk onthoudt (geen bekende quote)",
+        "Pak van elk woord de eerste letter",
+        "Vervang minstens 2 letters door cijfers/tekens",
+        "Voeg minimaal 1 hoofdletter toe",
+        "Test je wachtwoord op een veilige checker (geen echt wachtwoord typen!)"
+      ],
+      resultaat:"Een wachtwoord van minstens 12 tekens dat aan alle eisen voldoet.",
+      examtip:"Een sterk wachtwoord heeft: ≥12 tekens, hoofd+kleine letters, cijfers, leestekens. NIET: 'Welkom123', je naam, je geboortedatum.",
+      checklist:[
+        "Minstens 12 tekens",
+        "Hoofdletter én kleine letter",
+        "Minimaal 1 cijfer",
+        "Minimaal 1 leesteken (!@#?)",
+        "Geen woord uit het woordenboek",
+        "Geen persoonsgegevens (naam/jaar)"
+      ]
+    },
+    {
+      titel:"Mijn datasporen",
+      toetsterm:"3.2",
+      context:"AVG geldt ook voor jou: weet je welke gegevens van jou online staan?",
+      stappen:[
+        "Google jezelf (je echte naam + woonplaats)",
+        "Maak een lijst van wat je vindt: foto's, profielen, vermeldingen",
+        "Kruis aan: wat zou je liever weghalen?",
+        "Schrijf bij elk item: hoe haal je het weg? (account verwijderen, contact opnemen, etc.)"
+      ],
+      resultaat:"Persoonlijk overzicht met 'verwijder-actieplan'.",
+      examtip:"Niet examenstof, maar onmisbaar voor je toekomst. Werkgevers Googlen bijna altijd."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welk soort gegevens vond je verrassend 'bijzonder'?",
+      "Hoe sterk was je oude wachtwoord?",
+      "Wat ga je deze week veranderen aan je online gegevens?"
+    ]
+  }
+},
+{
+  id:4,blok:1,titel:"Bestandsbeheer & cloud",
+  icon:"☁️",
+  korte:"Vind altijd alles terug. Werk slim met OneDrive, Google Drive of iCloud.",
+  toetstermen:["2.1","2.2"],
+  duur:55,
+  overzicht:{
+    wat:"Je leert hoe een goede mappenstructuur werkt, wat extensies en metadata zijn, en hoe je veilig in de cloud werkt en samenwerkt.",
+    kunnen:[
+      "Een logische mappenstructuur opbouwen",
+      "Bestanden uploaden naar de cloud en delen",
+      "Begrippen herkennen: tag, snelkoppeling, extensie, metadata"
+    ]
+  },
+  start:{
+    titel:"Het blauwe wolkje – wat betekent dat?",
+    tekst:"In Verkenner zie je naast een Worddocument een blauw wolkje-icoon. Wat betekent dat?",
+    quiz:{
+      vraag:"Een blauw wolkje naast een bestand in Verkenner betekent:",
+      opts:[
+        "Het bestand is beschadigd",
+        "Het bestand is verwijderd uit de cloud",
+        "Het bestand is alleen-lezen",
+        "Het bestand staat in de cloud, nog niet lokaal"
+      ],
+      correct:3,
+      uitleg:"Het wolkje = nog niet gedownload op je computer. Groen vinkje = wel lokaal beschikbaar."
+    }
+  },
+  taken:[
+    {
+      titel:"Bouw je examenmap",
+      toetsterm:"2.1",
+      context:"Voor het examen moet je opdrachten netjes opslaan in een map 'Uitwerkingen'. Oefen dat NU.",
+      stappen:[
+        "Open Verkenner (Windows) of Finder (Mac)",
+        "Maak in Documenten een hoofdmap 'DigiVaardig'",
+        "Maak daarin 16 submappen: 'Les01' t/m 'Les16'",
+        "Maak ook een map 'Uitwerkingen' (zoals in het examen)",
+        "Maak een screenshot van je structuur"
+      ],
+      resultaat:"Screenshot van een nette mappenstructuur in een Wordbestand.",
+      examtip:"In het echte examen krijg je een map 'Uitwerkingen' waarin je ALLE resultaten opslaat. Vergeet de juiste naam ('Resultaat opdracht 1.10') niet!",
+      checklist:[
+        "Hoofdmap heeft een logische naam",
+        "Submappen hebben uniforme naamgeving",
+        "Bestanden hebben duidelijke namen",
+        "Geen spaties of vreemde tekens in mapnamen"
+      ]
+    },
+    {
+      titel:"Eerste keer in de cloud",
+      toetsterm:"2.1",
+      context:"Op de meeste werkplekken gebruik je OneDrive of Google Drive. Op het examen kunnen vragen komen over 'wolkje', synchroniseren, delen.",
+      stappen:[
+        "Open OneDrive (of Google Drive) op de schoolcomputer",
+        "Maak een map 'Test'",
+        "Sleep er een bestand naar toe en wacht tot het synchroniseert",
+        "Klik op 'delen' en kies 'kan bewerken'",
+        "Stuur de link naar je docent of klasgenoot"
+      ],
+      resultaat:"Bestand staat in de cloud + gedeelde link werkt.",
+      examtip:"Begrippen: synchroniseren = up-to-date houden tussen apparaten · delen = anderen toegang geven · downloaden = lokaal opslaan."
+    },
+    {
+      titel:"Samen aan een document werken",
+      toetsterm:"2.2",
+      context:"Online samenwerken is een vast onderwerp in het examen.",
+      stappen:[
+        "Open in OneDrive / Google Drive een nieuw Worddocument",
+        "Deel met een klasgenoot (kan bewerken)",
+        "Schrijf om de beurt 1 zin (typ tegelijk!)",
+        "Bekijk wie wat geschreven heeft (versiegeschiedenis)",
+        "Sla op en deel met je docent"
+      ],
+      resultaat:"Document met minstens 6 zinnen, samen geschreven.",
+      examtip:"Begrippen om te kennen: real-time bewerken · versiegeschiedenis · opmerkingen plaatsen · co-auteur."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Wat is het grootste voordeel van cloud-opslag?",
+      "Wat zou je doen als je laptop morgen kapot gaat?",
+      "Hoe ga je je examenbestanden opslaan?"
+    ]
+  }
+},
+{
+  id:5,blok:1,titel:"Internet & browser",
+  icon:"🌐",
+  korte:"Word de baas over je browser. Bladwijzers, geschiedenis, instellingen.",
+  toetstermen:["4.1","4.3"],
+  duur:55,
+  overzicht:{
+    wat:"Je leert begrippen rond internet (URL, hyperlink, cookie, browser, zoekmachine) en oefent praktische browserhandelingen.",
+    kunnen:[
+      "Begrippen URL, hyperlink, cookie, browser uitleggen",
+      "Bladwijzers/favorieten maken en beheren",
+      "Geschiedenis en cookies verwijderen (zoals in het examen!)"
+    ]
+  },
+  start:{
+    titel:"Spot het verschil",
+    tekst:"https://rocva.nl en http://rocvva.nl – welke is veilig en echt? En waarom?",
+    quiz:{
+      vraag:"Wat is een URL?",
+      opts:[
+        "Een soort cookie",
+        "Een webadres",
+        "Een soort virus",
+        "Een type zoekmachine"
+      ],
+      correct:1,
+      uitleg:"URL = Uniform Resource Locator = het complete webadres (bv. https://www.rocva.nl/over-ons)."
+    }
+  },
+  taken:[
+    {
+      titel:"Bouw je 'examen-startpagina'",
+      toetsterm:"4.3",
+      context:"Op het examen kun je gevraagd worden bladwijzers in te stellen of een startpagina aan te passen.",
+      stappen:[
+        "Open Chrome / Edge / Firefox",
+        "Ga naar instellingen → 'Bij opstarten'",
+        "Stel in: open een specifieke pagina (bv. ROC van Amsterdam)",
+        "Maak bladwijzers van 5 sites die jij vaak gebruikt",
+        "Maak een screenshot en plak in een Wordbestand"
+      ],
+      resultaat:"Worddocument met screenshots van startpagina + bladwijzerbalk.",
+      examtip:"Het examen vraagt: 'instel je startpagina' of 'maak een bladwijzer aan'. Oefen het in elke browser, want elk examenlokaal kan een andere browser hebben."
+    },
+    {
+      titel:"Geschiedenis & cookies wissen (EXAMENVRAAG!)",
+      toetsterm:"4.3",
+      context:"Dit kwam letterlijk terug in examenopdracht 1.10. Oefen het tot in je vingers!",
+      stappen:[
+        "Open een internetbrowser",
+        "Ga naar het instellingenmenu voor 'Geschiedenis verwijderen'",
+        "Maak een SCREENSHOT van dit menu (Print Screen / Snipping Tool)",
+        "Verwijder de browsergeschiedenis (alle tijd)",
+        "Maak een SCREENSHOT van de lege geschiedenis",
+        "Plak beide screenshots in een Wordbestand 'Resultaat_browsergeschiedenis.docx'"
+      ],
+      resultaat:"Wordbestand met 2 screenshots: instellingenmenu + lege geschiedenis.",
+      examtip:"Dit is een KLASSIEKER. Ken de stappen in zowel Chrome (Ctrl+Shift+Del) als Edge én Firefox. Maak de screenshots ALTIJD met goed zichtbare menu's."
+    },
+    {
+      titel:"Internet-bingo",
+      toetsterm:"4.1",
+      context:"Begrippen herkennen scoort snel punten op het examen.",
+      stappen:[
+        "Maak een Wordtabel: begrip | uitleg in eigen woorden",
+        "Vul in: www, URL, hyperlink, cookie, cache, browser, zoekmachine, responsive website",
+        "Sla op als 'Internetbingo_jouwnaam.docx'"
+      ],
+      resultaat:"Tabel met 8 begrippen + jouw uitleg.",
+      examtip:"Verwarrende begrippen: cookie ≠ cache ≠ browsergeschiedenis. Cookie = klein tekstbestand met info over jou · Cache = tijdelijk opgeslagen pagina-onderdelen · Geschiedenis = lijst bezochte sites."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welk browserbegrip vond je verwarrend?",
+      "Welke browser werkt voor jou het prettigst en waarom?",
+      "Wat is voor jou de eerste handeling op het examen?"
+    ]
+  }
+},
+{
+  id:6,blok:1,titel:"Slim zoeken & auteursrecht",
+  icon:"🔍",
+  korte:"Vind in 30 seconden het juiste antwoord. En weet wat je mag (her)gebruiken.",
+  toetstermen:["4.2","4.4"],
+  duur:55,
+  overzicht:{
+    wat:"Je leert effectief zoeken op internet (zoekoperatoren, betrouwbare bronnen, routeplanners) en wat auteurs-, beeld- en citaatrecht inhouden.",
+    kunnen:[
+      "Een feit of afstand op internet opzoeken (zoals in het examen!)",
+      "Een routeplanner gebruiken (ANWB / Google Maps)",
+      "Beoordelen of auteurs- of citaatrecht juist is toegepast"
+    ]
+  },
+  start:{
+    titel:"Hoe lang duurt deze rit?",
+    tekst:"Hoe ver is het van Almere Centrum naar Nijmegen Centraal? Met de auto, zonder snelweg. Wie het eerst het juiste antwoord heeft, wint!",
+    quiz:{
+      vraag:"Wat is GEEN goede manier om sneller te zoeken?",
+      opts:[
+        "Aanhalingstekens om een exacte zin",
+        "Een minteken om iets uit te sluiten",
+        "Zoekwoorden in hoofdletters typen",
+        "Zoeken binnen een specifieke site (site:rocva.nl)"
+      ],
+      correct:2,
+      uitleg:"Zoekmachines maken geen onderscheid tussen hoofdletters en kleine letters. Aanhalingstekens, minteken en site:zoeken zijn juist heel handig."
+    }
+  },
+  taken:[
+    {
+      titel:"ANWB-routeplanner (EXAMENVRAAG!)",
+      toetsterm:"4.4",
+      context:"Letterlijk een examenopdracht: 'Bereken de afstand tussen X en Y. Kortste route met auto, vermijd snelwegen.'",
+      stappen:[
+        "Ga naar www.anwb.nl/verkeer/routeplanner",
+        "Voer 'van' in: Kemphaanpad 2, Almere",
+        "Voer 'naar' in: Kolpingstraat 20, Nijmegen",
+        "Stel in: kortste route, auto, vermijd snelwegen",
+        "Noteer de afstand in km (afgerond op 1 decimaal)"
+      ],
+      resultaat:"Een afstand in km (bv. 88,0 km).",
+      examtip:"Examen-tip: lees ALLE voorwaarden ('vermijd snelwegen', 'kortste', 'geen actueel verkeer') zorgvuldig. 1 voorwaarde missen = fout antwoord."
+    },
+    {
+      titel:"Drie betrouwbare bronnen",
+      toetsterm:"4.4",
+      context:"Het examen vraagt om feiten op te zoeken. Je moet een betrouwbare bron kunnen kiezen.",
+      stappen:[
+        "Zoek 3 feiten op (kies zelf) – bv. 'inwoners Den Haag', 'oppervlakte Nederland', 'jaartal val Berlijnse Muur'",
+        "Per feit: noteer de bron",
+        "Beoordeel: betrouwbaar (CBS, gov, Wikipedia met bronnen) of niet?",
+        "Sla op als 'Bronnen_jouwnaam.docx'"
+      ],
+      resultaat:"Lijst met 3 feiten + bron + oordeel betrouwbaarheid.",
+      examtip:"Betrouwbaar: officiële instanties (CBS, KNMI, RIVM, .gov, .edu). Minder betrouwbaar: forums, blogs zonder bron, social media."
+    },
+    {
+      titel:"Auteursrecht-quiz",
+      toetsterm:"4.2",
+      context:"Op het examen vragen ze of een afbeelding/citaat correct is gebruikt.",
+      stappen:[
+        "Doe de mini-quiz hieronder (4 situaties)",
+        "Per situatie: mag dit volgens auteursrecht? Waarom?"
+      ],
+      resultaat:"Score van minstens 3/4.",
+      examtip:"Vuistregel: zelf gemaakt = mag. Met toestemming = mag. Korte citatie met bronvermelding = meestal mag (citaatrecht). Foto van internet kopiëren naar je site = MAG NIET (tenzij Creative Commons).",
+      miniquiz:[
+        {q:"Je gebruikt een foto van Google Afbeeldingen voor je werkstuk en zet de fotograaf erbij. Mag dit?",opts:["Ja, want je vermeldt de bron","Nee, je hebt geen toestemming","Ja, voor schoolwerk mag alles","Alleen als de foto klein is"],correct:1},
+        {q:"Je quote 1 zin uit een nieuwsartikel met bronvermelding. Mag dit?",opts:["Nee, citeren mag nooit","Ja, dat is citaatrecht","Alleen als je betaalt","Alleen als het krantenartikel ouder dan 5 jaar is"],correct:1},
+        {q:"Je downloadt muziek van YouTube om in je presentatie te zetten. Mag dit?",opts:["Ja, alles op YouTube is gratis","Nee, dat is auteursrechtelijk beschermd","Alleen voor schoolopdrachten","Alleen onder de 30 seconden"],correct:1}
+      ]
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welke zoektruc ga je vanaf nu altijd gebruiken?",
+      "Wat doe je voortaan voor je een afbeelding gebruikt?",
+      "Lukte de routeplanner-opdracht binnen 2 minuten?"
+    ]
+  }
+},
+{
+  id:7,blok:1,titel:"Sociale media & digitale footprint",
+  icon:"📱",
+  korte:"Wat laat jij online achter? En welk platform is voor wat?",
+  toetstermen:["5.1","5.2"],
+  duur:55,
+  overzicht:{
+    wat:"Je leert begrippen rond sociale media (footprint, vlog, blog, nettiquette) en de kenmerken van populaire platforms.",
+    kunnen:[
+      "Sociale-mediaplatforms aan hun kenmerken koppelen",
+      "Begrippen als footprint, nettiquette, tag, vlog gebruiken",
+      "Bewust omgaan met je eigen online gedrag"
+    ]
+  },
+  start:{
+    titel:"Match het platform",
+    tekst:"Welk platform hoort bij welke beschrijving? Snapchat, Instagram, LinkedIn, TikTok – allemaal anders!",
+    quiz:{
+      vraag:"Wat is een digitale footprint?",
+      opts:[
+        "De grootte van bestanden op je computer",
+        "De informatie die online over je te vinden is",
+        "Een vingerafdruk voor inloggen",
+        "Een onlinekaart van bezochte plaatsen"
+      ],
+      correct:1,
+      uitleg:"Je digitale footprint is alles wat over jou online vindbaar is: posts, reacties, foto's, accounts, vermeldingen."
+    }
+  },
+  taken:[
+    {
+      titel:"Match the platform (EXAMENVRAAG!)",
+      toetsterm:"5.2",
+      context:"In het examen krijg je platform-iconen + beschrijvingen die je moet matchen.",
+      stappen:[
+        "Open een leeg Wordbestand",
+        "Maak 4 rijen voor: Snapchat, Instagram, LinkedIn, TikTok",
+        "Schrijf per platform 1-zin kenmerk + 1 typische gebruiker",
+        "Voeg ook toe: WhatsApp, YouTube, Facebook, Pinterest, X/Twitter",
+        "Sla op als 'Platforms_jouwnaam.docx'"
+      ],
+      resultaat:"Tabel met 9 platforms + kenmerk + doelgroep.",
+      examtip:"Onthoud kort: Snapchat=verdwijnende foto's · Instagram=foto's/reels · LinkedIn=zakelijk netwerk · TikTok=korte video's · YouTube=langere video's · Pinterest=inspiratie-borden · X/Twitter=korte berichten."
+    },
+    {
+      titel:"Mijn digitale footprint",
+      toetsterm:"5.1",
+      context:"Werkgevers Googlen je. Wat vinden ze over jou?",
+      stappen:[
+        "Google jouw volledige naam",
+        "Maak een lijst: alles wat over je vindbaar is",
+        "Markeer wat positief, neutraal of negatief is",
+        "Schrijf onderaan: wat ga je weghalen of juist toevoegen?",
+        "Sla op als 'Footprint_jouwnaam.docx'"
+      ],
+      resultaat:"Persoonlijk overzicht + actieplan.",
+      examtip:"Bewustzijn rond footprint is examenstof, maar deze opdracht is vooral nuttig voor je toekomst. Werkgevers checken meer dan je denkt."
+    },
+    {
+      titel:"Begrippen sociale media",
+      toetsterm:"5.1",
+      context:"De begrippen blog, vlog, tag, emoticon, app, RSS komen letterlijk in het examen voor.",
+      stappen:[
+        "Maak een tabel met 2 kolommen",
+        "Vul links in: blog, vlog, nettiquette, footprint, tag, tweet, emoticon, app, RSS, Creative Commons",
+        "Vul rechts: korte uitleg in 1 zin",
+        "Sla op als 'SoMe_begrippen_jouwnaam.docx'"
+      ],
+      resultaat:"Tabel met 10 begrippen.",
+      examtip:"Onthoud: nettiquette = goede online manieren · tag = label/koppeling · RSS = feed van nieuwe content · Creative Commons = open licentie voor hergebruik."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welk platform laat jij vaker links liggen?",
+      "Wat zou je weghalen van je profielen?",
+      "Welk begrip ken jij nog niet zo goed?"
+    ]
+  }
+},
+{
+  id:8,blok:1,titel:"E-mailvaardigheden",
+  icon:"✉️",
+  korte:"Verstuur professionele mail. Beheer contacten. Plan in je agenda.",
+  toetstermen:["6.1","6.2","6.3"],
+  duur:55,
+  overzicht:{
+    wat:"Je leert mails sturen met Aan/CC/BCC, bijlagen toevoegen, contactpersonen beheren en je digitale agenda gebruiken.",
+    kunnen:[
+      "Een zakelijke mail opstellen met Aan/CC/BCC en bijlage",
+      "Contactpersonen toevoegen aan je adresboek",
+      "Een afspraak inplannen in je agenda en delen"
+    ]
+  },
+  start:{
+    titel:"Aan, CC of BCC?",
+    tekst:"Je stuurt een mail aan 30 ouders. Welk veld gebruik je zodat ze elkaars adres NIET zien?",
+    quiz:{
+      vraag:"Wanneer gebruik je het veld BCC?",
+      opts:[
+        "Als je iemand vergeten bent",
+        "Als je wilt dat niemand de andere ontvangers ziet",
+        "Als de mail belangrijk is",
+        "Als de mail aan je baas is"
+      ],
+      correct:1,
+      uitleg:"BCC (Blind Carbon Copy) = ontvangers zien elkaars adressen NIET. Cruciaal bij grote groepen onbekenden (AVG!)."
+    }
+  },
+  taken:[
+    {
+      titel:"Schrijf een professionele mail",
+      toetsterm:"6.1",
+      context:"In stage en werk schrijf je veel mails. Examen vraagt om Aan/CC/BCC en bijlagen correct te gebruiken.",
+      stappen:[
+        "Open je mail (Outlook, Gmail, school)",
+        "Stel een mail op aan een fictieve docent",
+        "Onderwerp: 'Vraag over keuzedeel Digitale Vaardigheden'",
+        "Gebruik: aanhef + nette tekst + afsluiting + ondertekening",
+        "Voeg een bijlage toe (een Wordbestand)",
+        "Zet je klassendocent op CC, jezelf op BCC"
+      ],
+      resultaat:"Een verzonden mail (of opgeslagen concept) met juiste velden + bijlage.",
+      examtip:"Aanhef: 'Geachte heer/mevrouw [naam]' (formeel) of 'Beste [voornaam]' (informeel). Afsluiten: 'Met vriendelijke groet' + naam + klas + datum.",
+      checklist:[
+        "Duidelijk onderwerp",
+        "Nette aanhef",
+        "Korte, duidelijke tekst (max 5 zinnen)",
+        "Vriendelijke afsluiting",
+        "Bijlage daadwerkelijk toegevoegd",
+        "Juiste velden Aan / CC / BCC"
+      ]
+    },
+    {
+      titel:"Adresboek bouwen",
+      toetsterm:"6.2",
+      context:"Op het examen kun je gevraagd worden contacten toe te voegen of bewerken.",
+      stappen:[
+        "Open contactpersonen in je mailprogramma",
+        "Voeg 3 nieuwe contacten toe (mag fictief)",
+        "Vul minimaal in: voornaam, achternaam, e-mail, telefoon",
+        "Maak een groep / categorie 'Klasgenoten'",
+        "Voeg minstens 2 contacten toe aan die groep"
+      ],
+      resultaat:"Adresboek met 3 contacten + 1 groep.",
+      examtip:"Outlook: contactpersonen vind je via het personen-icoon links. Gmail: via contacts.google.com."
+    },
+    {
+      titel:"Agenda beheren",
+      toetsterm:"6.3",
+      context:"Examen kan vragen om een afspraak in te plannen, te verzetten of een herinnering in te stellen.",
+      stappen:[
+        "Open je digitale agenda (Outlook / Google)",
+        "Plan 3 afspraken in deze week",
+        "Bij minstens 1 afspraak: voeg een tweede deelnemer toe",
+        "Zet bij 1 afspraak een herinnering 30 minuten van tevoren",
+        "Maak een screenshot van je weekoverzicht"
+      ],
+      resultaat:"Screenshot agenda met 3 afspraken + 1 met deelnemer + herinnering.",
+      examtip:"Veelgebruikte termen: terugkerende afspraak · privé/openbaar · vrij/bezet/onder voorbehoud · uitnodiging accepteren."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Wat was nieuw in deze les?",
+      "Welke fout zie jij vaak in mails van anderen?",
+      "Hoe ga jij voortaan je mail-/agenda-werk beter aanpakken?"
+    ]
+  }
+},
+
+/* ============ BLOK 2 – VERDIEPING & EXAMENTRAINING ============ */
+{
+  id:9,blok:2,titel:"Word – Basisfuncties & tekenopmaak",
+  icon:"📝",
+  korte:"Knip, plak, opmaak kopiëren, hoofdletters, super- en subscript.",
+  toetstermen:["7.1","7.2"],
+  duur:60,
+  overzicht:{
+    wat:"Je oefent de basisbewerkingen die in elk Word-examen voorkomen: knippen, kopiëren, plakken, vervangen, spellingscontrole, paginanummering en speciale tekens.",
+    kunnen:[
+      "Tekst knippen, kopiëren en plakken (ook met sneltoetsen)",
+      "Spellingscontrole en zoek/vervang gebruiken",
+      "Tekenopmaak toepassen: superscript (km²), subscript (H₂O), kapitalisering"
+    ]
+  },
+  start:{
+    titel:"Spot de superscript",
+    tekst:"In het examen 'Den Haag' moet je vier keer de '2' in km² superscript maken. Weet jij waar die knop zit?",
+    quiz:{
+      vraag:"Welke sneltoets maakt geselecteerde tekst superscript (in Word)?",
+      opts:["Ctrl+Shift+=","Ctrl+Shift+S","Ctrl+P","Ctrl+Shift+L"],
+      correct:0,
+      uitleg:"Ctrl+Shift+= = superscript (X²). Ctrl+= = subscript (X₂). Goed onthouden!"
+    }
+  },
+  taken:[
+    {
+      titel:"Knip-plak-zoek-marathon (EXAMENVRAAG!)",
+      toetsterm:"7.1",
+      context:"Examenopdracht 2.1: een afbeelding invoegen na een paragraaf.",
+      stappen:[
+        "Open een tekstbestand (bv. een Wikipedia-artikel kopiëren)",
+        "Zoek met Ctrl+F een specifiek woord, vervang met Ctrl+H",
+        "Voer een spellingscontrole uit (F7)",
+        "Voeg paginanummering toe (Invoegen → Paginanummer)",
+        "Voeg een afbeelding in en plaats deze op een specifieke plek"
+      ],
+      resultaat:"Document met paginanummer, spellingscontrole gedaan en afbeelding correct geplaatst.",
+      examtip:"De examen-instructie 'voeg afbeelding in NA de paragraaf X' = klik aan het EINDE van die paragraaf voor je invoegt. Niet er midden in!"
+    },
+    {
+      titel:"Tekenopmaak: km² en H₂O (EXAMENVRAAG!)",
+      toetsterm:"7.2",
+      context:"Letterlijk uit examen 2.2: 'Maak van de 2 in km² een superscript. Vier keer.'",
+      stappen:[
+        "Open een leeg Wordbestand",
+        "Typ: 'De oppervlakte is 100 km2 en het volume is 50 m3.'",
+        "Selecteer alleen de '2' in km2 → maak superscript (Ctrl+Shift+=)",
+        "Doe hetzelfde met de '3' in m3",
+        "Typ daarna: 'water (H2O) en koolstofdioxide (CO2)'",
+        "Maak '2' in H2O en '2' in CO2 subscript (Ctrl+=)"
+      ],
+      resultaat:"Document met 2 superscripts (km², m³) en 2 subscripts (H₂O, CO₂).",
+      examtip:"Selecteer NAUWKEURIG. Alleen het cijfer/letter dat omhoog of omlaag moet. Te veel selecteren = fout."
+    },
+    {
+      titel:"Hoofdletters & opmaak kopiëren",
+      toetsterm:"7.2",
+      context:"Examen kan vragen 'maak van deze tekst hoofdletters' of 'kopieer de opmaak'.",
+      stappen:[
+        "Typ 5 zinnen door elkaar (kies zelf)",
+        "Selecteer 1 zin → Shift+F3 (wisselt tussen hoofdletters / kleine letters / Eerste-letter)",
+        "Maak 1 zin opvallend op (vet, ander lettertype, kleur)",
+        "Gebruik 'Opmaak kopiëren' (kwastje) om die opmaak naar 2 andere zinnen te kopiëren",
+        "Sla op als 'Tekenopmaak_jouwnaam.docx'"
+      ],
+      resultaat:"Document met hoofdlettervariatie + 3 zinnen met identieke opmaak.",
+      examtip:"De 'kwast' (Opmaak kopiëren): 1x klikken = eenmalig kopiëren. Dubbelklikken = blijft actief tot je Esc drukt. Handig voor meerdere selecties."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welke sneltoets ga je vanaf nu altijd gebruiken?",
+      "Lukte het super- en subscript in 1 keer?",
+      "Wat is de eerste handeling die je op je Word-examen doet?"
+    ]
+  }
+},
+{
+  id:10,blok:2,titel:"Word – Alineaopmaak",
+  icon:"📐",
+  korte:"Lijsten met niveaus, regelafstand, randen, harde versus zachte enter.",
+  toetstermen:["7.3"],
+  duur:55,
+  overzicht:{
+    wat:"Je oefent met alineaopmaak: lijsten, regelafstand, marges binnen alinea's en het verschil tussen harde en zachte enter.",
+    kunnen:[
+      "Een lijst met meerdere niveaus maken (1, 1.1, 1.1.1)",
+      "Alinea- en regelafstand instellen",
+      "Een rand om een alinea zetten",
+      "Harde (Enter) en zachte (Shift+Enter) regeleinde gebruiken"
+    ]
+  },
+  start:{
+    titel:"Lijsten in lijsten",
+    tekst:"Je krijgt een ongesorteerde lijst met onderwerpen en moet er een 3-lagen-structuur van maken (bv. hoofdstukken → paragrafen → punten).",
+    quiz:{
+      vraag:"Wat is het verschil tussen Enter en Shift+Enter?",
+      opts:[
+        "Geen verschil",
+        "Enter = nieuwe alinea, Shift+Enter = nieuwe regel binnen dezelfde alinea",
+        "Shift+Enter = paginavlucht",
+        "Enter = sneller dan Shift+Enter"
+      ],
+      correct:1,
+      uitleg:"Enter (harde return) start een nieuwe alinea (met alle alinea-opmaak). Shift+Enter (zachte return) breekt regel ZONDER nieuwe alinea."
+    }
+  },
+  taken:[
+    {
+      titel:"Lijst met meerdere niveaus",
+      toetsterm:"7.3",
+      context:"Examen kan vragen om een opsomming met meerdere niveaus (bv. inhoudsopgave-stijl).",
+      stappen:[
+        "Open een leeg Wordbestand",
+        "Klik op 'Lijst met meerdere niveaus' (Start-tab)",
+        "Typ: 'Blok 1' → Enter → Tab → 'Les 1' → Enter → 'Les 2'",
+        "Shift+Tab → 'Blok 2' → Tab → 'Les 9'",
+        "Maak zo een lijst van minstens 6 items, 2 niveaus diep",
+        "Sla op als 'Niveaulijst_jouwnaam.docx'"
+      ],
+      resultaat:"Document met 6+ items in een 2-niveaus lijst.",
+      examtip:"Tab = INSPRINGEN (dieper niveau). Shift+Tab = TERUG naar hoger niveau. Werkt alleen aan het BEGIN van een regel binnen een lijst."
+    },
+    {
+      titel:"Alinea- en regelafstand",
+      toetsterm:"7.3",
+      context:"Voor leesbaarheid stelt het examen vaak afstanden in.",
+      stappen:[
+        "Plak 4 alinea's tekst in een Worddocument (Lorem Ipsum mag)",
+        "Selecteer alles → klik 'Regelafstand' → kies 1,5",
+        "Selecteer 1 alinea → Alinea-instellingen → 'Voor': 12 pt, 'Na': 6 pt",
+        "Markeer 1 alinea → voeg een rand om de alinea toe (Start → Randen → Buitenrand)",
+        "Sla op als 'Alineaopmaak_jouwnaam.docx'"
+      ],
+      resultaat:"Document met 4 alinea's, 1,5 regelafstand, en 1 alinea met rand.",
+      examtip:"Examen-trap: ze vragen 'regelafstand' maar bedoelen 'alinea-afstand'. Verschil: regelafstand = ruimte tussen REGELS binnen alinea. Alinea-afstand = ruimte tussen ALINEA'S."
+    },
+    {
+      titel:"Harde vs zachte enter zichtbaar maken",
+      toetsterm:"7.3",
+      context:"Het Alles-Weergeven-symbool (¶) toont je de structuur. Examen-redders!",
+      stappen:[
+        "Open een tekst",
+        "Klik op het ¶-symbool (Start-tab, helemaal rechts)",
+        "Bekijk waar harde enters (¶) en zachte enters (↵) staan",
+        "Vervang 2 harde enters door zachte enters",
+        "Maak een screenshot vóór en ná",
+        "Plak de screenshots in een nieuw Wordbestand"
+      ],
+      resultaat:"Wordbestand met 2 screenshots (harde vs zachte enters).",
+      examtip:"Tip uit examenmodel: 'kijk hiervoor op Alles weergeven (¶)'. Examinatoren controleren STRUCTUUR. Zonder ¶ zie je de fout niet!"
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Snap je het verschil tussen alinea- en regelafstand?",
+      "Wanneer ga je voortaan Shift+Enter gebruiken?",
+      "Welke knop ga je vanaf nu altijd aan hebben?"
+    ]
+  }
+},
+{
+  id:11,blok:2,titel:"Word – Documentopmaak",
+  icon:"📄",
+  korte:"Voorblad, kolommen, sjablonen, inhoudsopgave, kop- en voettekst.",
+  toetstermen:["7.4"],
+  duur:60,
+  overzicht:{
+    wat:"Je leert documentopmaak: voorblad invoegen, kolommen maken, sjablonen kiezen, automatische inhoudsopgave en pagina-einde.",
+    kunnen:[
+      "Een voorblad invoegen (zoals 'Gestreept' in het examen)",
+      "Een pagina-einde plaatsen na een paragraaf",
+      "Kolommen, kop-/voettekst en automatische inhoudsopgave gebruiken"
+    ]
+  },
+  start:{
+    titel:"Het voorblad-mysterie",
+    tekst:"Hoe voeg je in 5 seconden een professioneel voorblad toe met een titel, datum en je naam? Geen knip-plak-werk meer.",
+    quiz:{
+      vraag:"Hoe voeg je een AUTOMATISCH voorblad toe in Word?",
+      opts:[
+        "Bestand → Nieuw",
+        "Invoegen → Voorblad → kies een type",
+        "Pagina-indeling → Voorblad",
+        "Met een sneltoets Ctrl+Shift+V"
+      ],
+      correct:1,
+      uitleg:"Tabblad Invoegen → groep Pagina's → Voorblad. Word vult automatisch velden in (titel, naam, datum)."
+    }
+  },
+  taken:[
+    {
+      titel:"Voorblad 'Gestreept' (EXAMENVRAAG!)",
+      toetsterm:"7.4",
+      context:"Letterlijk uit examen 2.3: 'Geef het document een voorblad van het type Gestreept'.",
+      stappen:[
+        "Open een bestaand document (of plak een tekst over Den Haag)",
+        "Tabblad Invoegen → Voorblad → kies 'Gestreept'",
+        "Vul in het titelveld: 'Den Haag'",
+        "Vul je eigen naam onderaan in",
+        "Sla op als 'Voorblad_jouwnaam.docx'"
+      ],
+      resultaat:"Document met 'Gestreept' voorblad en titel 'Den Haag'.",
+      examtip:"Onthoud namen van voorblad-typen: Gestreept · Side Line · Filigraan · Eenvoudig. Examen kan een ander type vragen!"
+    },
+    {
+      titel:"Pagina-einde NA een paragraaf (EXAMENVRAAG!)",
+      toetsterm:"7.4",
+      context:"Examen 2.2: 'Voeg een pagina-einde in NA de paragraaf Bevolking'.",
+      stappen:[
+        "Open een meerregelig document",
+        "Klik AAN HET EIND van de paragraaf 'Bevolking' (na het laatste woord)",
+        "Tabblad Invoegen → Pagina-einde (of Ctrl+Enter)",
+        "Zet ¶-weergave aan om het pagina-einde te zien",
+        "Maak een screenshot ter controle",
+        "Sla op als 'Pagina-einde_jouwnaam.docx'"
+      ],
+      resultaat:"Document waarbij na 'Bevolking' direct een nieuwe pagina begint.",
+      examtip:"Verschil pagina-einde (Ctrl+Enter) en sectie-einde: pagina-einde = nieuwe pagina, zelfde sectie. Sectie-einde = nieuwe sectie (handig voor andere kop-/voettekst of marges)."
+    },
+    {
+      titel:"Kop-, voettekst en inhoudsopgave",
+      toetsterm:"7.4",
+      context:"Bij langere documenten zijn deze onmisbaar. Komen vaak terug op het examen.",
+      stappen:[
+        "Maak in een document 4 koppen (Kop 1-stijl): bv. Inleiding, Theorie, Praktijk, Conclusie",
+        "Plaats de cursor BOVEN 'Inleiding' → Verwijzingen → Inhoudsopgave",
+        "Voeg een koptekst toe (Invoegen → Koptekst): typ daar je naam",
+        "Voeg een voettekst toe met paginanummer + datum",
+        "Sla op als 'IO_jouwnaam.docx'"
+      ],
+      resultaat:"Document met automatische inhoudsopgave + koptekst + voettekst.",
+      examtip:"Inhoudsopgave werkt ALLEEN als je de stijlen 'Kop 1', 'Kop 2' etc. gebruikt. Niet alleen vetgedrukt typen!"
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welke documentopmaak vond je het lastigst?",
+      "In welke 'echte' documenten ga je dit gebruiken?",
+      "Hoe vaak heb je deze opdracht moeten oefenen?"
+    ]
+  }
+},
+{
+  id:12,blok:2,titel:"Word – Speciale functies & samenvoegen",
+  icon:"🎨",
+  korte:"Bijschriften, markeren, vormen, redigeren en mailmerge.",
+  toetstermen:["7.5","7.6"],
+  duur:60,
+  overzicht:{
+    wat:"Je oefent met afbeeldingen + bijschriften, vormen, markeerstift, wijzigingen bijhouden (redigeerfunctie) en samenvoegbewerkingen.",
+    kunnen:[
+      "Een bijschrift toevoegen aan een afbeelding",
+      "Tekst markeren met een gele stift",
+      "De redigeerfunctie (wijzigingen bijhouden) gebruiken",
+      "Een mailmerge / samenvoegbewerking maken"
+    ]
+  },
+  start:{
+    titel:"Geel? Markeerstift!",
+    tekst:"Welk getal in dit krantenartikel zou jij markeren als 'het belangrijkste cijfer'? En weet je waar de gele markeerstift in Word zit?",
+    quiz:{
+      vraag:"Waar zit de markeerstift (geel) in Word?",
+      opts:[
+        "Tabblad Invoegen",
+        "Tabblad Start, naast het lettertype",
+        "Tabblad Bekijken",
+        "Met sneltoets Ctrl+M"
+      ],
+      correct:1,
+      uitleg:"Start-tab → groep Lettertype → het stift-icoon (kleur is meestal geel)."
+    }
+  },
+  taken:[
+    {
+      titel:"Bijschrift bij afbeelding (EXAMENVRAAG!)",
+      toetsterm:"7.5",
+      context:"Examen 2.3: 'Voeg een bijschrift toe aan de afbeelding en noem deze De Hofvijver.'",
+      stappen:[
+        "Open een document met een afbeelding (of voeg er een in)",
+        "Klik op de afbeelding (zo dat hij geselecteerd is)",
+        "Tabblad Verwijzingen → Bijschrift invoegen",
+        "Typ in het tekstveld: 'De Hofvijver'",
+        "Klik OK",
+        "Sla op als 'Bijschrift_jouwnaam.docx'"
+      ],
+      resultaat:"Afbeelding met daaronder 'Afbeelding 1: De Hofvijver'.",
+      examtip:"Bijschriften staan ONDER een afbeelding (standaard). Ze worden automatisch genummerd. Handig: dan kun je later een 'lijst van afbeeldingen' invoegen."
+    },
+    {
+      titel:"Markeren met gele stift (EXAMENVRAAG!)",
+      toetsterm:"7.5",
+      context:"Examen 2.3: 'Markeer met gele stift het inwoneraantal van de stad.'",
+      stappen:[
+        "Open een tekst met een paar getallen erin",
+        "Selecteer een getal (bv. een inwoneraantal)",
+        "Tabblad Start → klik op het stift-icoon (kleur kiezen → geel)",
+        "Markeer minstens 2 verschillende getallen",
+        "Sla op als 'Markeren_jouwnaam.docx'"
+      ],
+      resultaat:"Document met 2 geel gemarkeerde getallen.",
+      examtip:"De stift werkt op 2 manieren: (1) selecteer eerst, dan klik op stift, of (2) klik op stift, dan SLEEP over de tekst. Beide werken."
+    },
+    {
+      titel:"Wijzigingen bijhouden (redigeerfunctie)",
+      toetsterm:"7.5",
+      context:"In het bedrijfsleven wordt vaak in elkaars documenten gereviewd.",
+      stappen:[
+        "Open een tekst",
+        "Tabblad Controleren → Wijzigingen bijhouden",
+        "Verander 3 dingen in de tekst (woorden vervangen, zinnen verwijderen, iets toevoegen)",
+        "Bekijk de wijzigingen in de marge",
+        "Accepteer 1 wijziging, weiger 1, laat 1 staan",
+        "Sla op als 'Redigeren_jouwnaam.docx'"
+      ],
+      resultaat:"Document met 1 geaccepteerde, 1 geweigerde en 1 lopende wijziging.",
+      examtip:"Knop 'Alle markeringen' versus 'Geen markeringen' wisselt het ZICHT, niet de wijzigingen zelf. Cruciaal verschil!"
+    },
+    {
+      titel:"Mini-mailmerge",
+      toetsterm:"7.6",
+      context:"Examen kan vragen om een serie brieven of etiketten te maken op basis van een adresbestand.",
+      stappen:[
+        "Maak in Excel een lijstje van 3 personen (voornaam, achternaam, plaats)",
+        "Open Word → Verzendlijsten → Afdruk samenvoegen → 'Brieven'",
+        "Schrijf een korte brief: 'Beste «Voornaam», veel succes met je examen.'",
+        "Voeg samenvoegvelden in voor voornaam en plaats",
+        "Voltooien → Documenten samenvoegen",
+        "Sla op als 'Mailmerge_jouwnaam.docx'"
+      ],
+      resultaat:"3 brieven, elk met de juiste naam en plaats.",
+      examtip:"Het gaat in het examen NIET om een mooie brief, maar om de structuur: bron koppelen → veld invoegen → samenvoegen. Oefen het proces!"
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welke functie was voor jou het lastigst?",
+      "In welk soort werk ga je dit terugzien?",
+      "Voel je je nu klaar voor de Word-vragen op het examen?"
+    ]
+  }
+},
+{
+  id:13,blok:2,titel:"Excel – Basis & opmaak",
+  icon:"📊",
+  korte:"Cellen, kolombreedte, randen, getalnotatie. De basis van een werkblad.",
+  toetstermen:["8.1","8.2"],
+  duur:60,
+  overzicht:{
+    wat:"Je leert de basis van Excel: cellen vullen, opmaken, randen toevoegen, getalnotatie kiezen (valuta, percentage, decimalen).",
+    kunnen:[
+      "Cellen, rijen en kolommen invoegen / verwijderen",
+      "Tekst en getallen opmaken (lettergrootte, valuta, %)",
+      "Randen om cellen tekenen",
+      "Cellen samenvoegen en uitlijnen"
+    ]
+  },
+  start:{
+    titel:"€ of %?",
+    tekst:"Je krijgt een lijstje cijfers: 0,21 – 1500 – 12,5. Wat is wat? En hoe zorg je dat Excel ze meteen goed laat zien?",
+    quiz:{
+      vraag:"Hoe maak je van het getal 0,21 in Excel '21%'?",
+      opts:[
+        "*100 typen achter het getal",
+        "Cellen opmaken → Percentage",
+        "=0,21*100",
+        "Opslaan als CSV"
+      ],
+      correct:1,
+      uitleg:"Selecteer cel → rechtermuis → Celeigenschappen → Percentage. Excel zet 0,21 om naar 21%."
+    }
+  },
+  taken:[
+    {
+      titel:"Tekengrootte aanpassen (EXAMENVRAAG!)",
+      toetsterm:"8.1",
+      context:"Examen 3.1: 'Geef de cellen A3 t/m C3 een tekengrootte van 18.'",
+      stappen:[
+        "Open een leeg Excelbestand",
+        "Vul A3, B3 en C3 met willekeurige tekst (bv. 'Jaar', 'Mannen', 'Vrouwen')",
+        "Selecteer A3 t/m C3 (klik A3, sleep tot C3)",
+        "Stel tekengrootte in op 18 (Start-tab, lettergroep)",
+        "Sla op als 'Excel_basis_jouwnaam.xlsx'"
+      ],
+      resultaat:"Excelbestand waarbij A3:C3 een lettergrootte 18 hebben.",
+      examtip:"Selecteren van een bereik kan ook met TOETSEN: klik A3, houd Shift, klik C3. Of typ A3:C3 in het naamvak (linksboven)."
+    },
+    {
+      titel:"Randen om cellen (EXAMENVRAAG!)",
+      toetsterm:"8.2",
+      context:"Examen 3.2: 'Geef iedere cel van A3 t/m C13 een rand.'",
+      stappen:[
+        "Werk verder in het bestand uit vorige opdracht",
+        "Selecteer A3 t/m C13",
+        "Start-tab → Lettergroep → klik op het pijltje naast 'Randen'",
+        "Kies 'Alle randen' (geeft elke cel een rand, niet alleen de buitenkant)",
+        "Sla op"
+      ],
+      resultaat:"Bereik A3:C13 waarbij elke cel een eigen rand heeft.",
+      examtip:"VAL NIET in de val: 'Buitenrand' = alleen om het hele blok. 'Alle randen' = ELKE cel apart. Het examen vraagt vaak het 2e!"
+    },
+    {
+      titel:"Getalnotatie: valuta, percentages, decimalen",
+      toetsterm:"8.2",
+      context:"Op het examen kunnen ze vragen om bedragen als € weer te geven of om percentages.",
+      stappen:[
+        "Vul A1: 1500.50 / B1: 0.21 / C1: 3.14159",
+        "Selecteer A1 → Celeigenschappen → Valuta (€)",
+        "Selecteer B1 → opmaak Percentage",
+        "Selecteer C1 → Getal met 2 decimalen",
+        "Bekijk hoe Excel ze nu weergeeft"
+      ],
+      resultaat:"3 cellen met respectievelijk € 1.500,50 / 21% / 3,14",
+      examtip:"Excel snapt komma versus punt soms verkeerd. In Nederland gebruik je KOMMA als decimaalteken. Check je systeem!"
+    },
+    {
+      titel:"Cellen samenvoegen en uitlijnen",
+      toetsterm:"8.2",
+      context:"Voor titels of categorie-koppen samenvoegen.",
+      stappen:[
+        "Selecteer A1 t/m C1",
+        "Start-tab → 'Samenvoegen en centreren'",
+        "Typ in de samengevoegde cel: 'Bevolkingscijfers'",
+        "Maak het lettertype 16, vetgedrukt, gecentreerd",
+        "Sla op"
+      ],
+      resultaat:"Een titelregel die over 3 kolommen loopt.",
+      examtip:"Samenvoegen is mooi voor titels, maar maakt sorteren en filteren LASTIGER. Gebruik het bewust."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Wat is voor jou het verschil 'rand' vs 'alle randen'?",
+      "Wat snap je nog niet over getalnotatie?",
+      "Hoe vaak ga je deze week Excel openen?"
+    ]
+  }
+},
+{
+  id:14,blok:2,titel:"Excel – Formules & grafieken",
+  icon:"📈",
+  korte:"SOM, GEMIDDELDE, absolute celverwijzing, 3D-grafieken.",
+  toetstermen:["8.3","8.4"],
+  duur:60,
+  overzicht:{
+    wat:"De kern van Excel: formules en grafieken. Je leert basisfuncties, het verschil tussen relatief en absoluut verwijzen, en grafieken maken.",
+    kunnen:[
+      "Formules SOM, GEMIDDELDE, AANTAL, MAX, MIN gebruiken",
+      "Een absolute celverwijzing maken ($D$3)",
+      "De vulgreep slim gebruiken",
+      "Een 3D-kolomgrafiek maken en opmaken (zoals in het examen!)"
+    ]
+  },
+  start:{
+    titel:"Wat is $D$3?",
+    tekst:"Je sleept een formule naar beneden, maar de verwijzing naar D3 mag NIET veranderen. Wat doe je?",
+    quiz:{
+      vraag:"Wat doet een absolute celverwijzing ($D$3)?",
+      opts:[
+        "Maakt de formule sneller",
+        "Houdt de verwijzing vast bij kopiëren",
+        "Maakt de cel onaantastbaar",
+        "Versleutelt de cel"
+      ],
+      correct:1,
+      uitleg:"$ vóór letter en/of cijfer = die positie verandert NIET als je de formule kopieert. Cruciaal voor percentages, BTW, etc."
+    }
+  },
+  taken:[
+    {
+      titel:"Vakantiegeld berekenen met absolute verwijzing (EXAMENVRAAG!)",
+      toetsterm:"8.3",
+      context:"Examen 3.4: 'Bereken vakantiegeld in C4:C13. Vermenigvuldig jaarinkomen met percentage uit cel D3 (absolute celverwijzing).'",
+      stappen:[
+        "Open een leeg Excelbestand",
+        "Zet in B4 t/m B13 willekeurige jaarinkomens (bv. 30000, 32000, 33500…)",
+        "Zet in D3 het percentage 8% (typ 0,08 of 8%)",
+        "Klik in C4 → typ: =B4*$D$3",
+        "Sleep met de vulgreep tot C13",
+        "Controleer: alle cellen verwijzen naar $D$3, B verandert mee",
+        "Maak in E8 een totaal: =B8+C8",
+        "Sla op als 'Vakantiegeld_jouwnaam.xlsx'"
+      ],
+      resultaat:"Kolom C met 10 vakantiegeld-bedragen, allemaal correct berekend.",
+      examtip:"Sneltoets om snel $ toe te voegen: F4 (Windows). Selecteer in formule de cel D3 → druk F4 → wordt $D$3. Druk nogmaals = D$3 (alleen rij vast). Nogmaals = $D3 (alleen kolom vast)."
+    },
+    {
+      titel:"3D-kolomgrafiek met schaduw (EXAMENVRAAG!)",
+      toetsterm:"8.4",
+      context:"Examen 3.3: 'Maak een 3D-kolom van A3:C13. Met schaduw.'",
+      stappen:[
+        "Werk verder in een werkblad met data in A3:C13",
+        "Selecteer A3 t/m C13",
+        "Tabblad Invoegen → Kolomdiagram → kies 3D-kolom",
+        "Klik op de grafiek → Grafiekopmaak → Vorm-effecten → Schaduw → Buiten",
+        "Geef de grafiek een titel",
+        "Sla op"
+      ],
+      resultaat:"Een 3D-kolomgrafiek met schaduw, op basis van A3:C13.",
+      examtip:"Het examen kan ook vragen: lijngrafiek, staafdiagram, cirkeldiagram, taart. Oefen met ALLE soorten."
+    },
+    {
+      titel:"Formule-sprint",
+      toetsterm:"8.3",
+      context:"Hoe sneller je formules typt, hoe meer tijd op het examen.",
+      stappen:[
+        "Vul A1:A10 met getallen 1-10",
+        "Bereken in C1: SOM (=SOM(A1:A10))",
+        "C2: GEMIDDELDE (=GEMIDDELDE(A1:A10))",
+        "C3: MAX (=MAX(A1:A10))",
+        "C4: MIN (=MIN(A1:A10))",
+        "C5: AANTAL (=AANTAL(A1:A10))",
+        "Sla op"
+      ],
+      resultaat:"5 formules met de correcte uitkomsten (55, 5,5, 10, 1, 10).",
+      examtip:"Begin elke formule met = (gelijkteken). Excel-functies zijn niet hoofdlettergevoelig: =som = =SOM."
+    },
+    {
+      titel:"Vulgreep-sneltest",
+      toetsterm:"8.3",
+      context:"De vulgreep (klein blokje rechtsonder een cel) is je beste vriend.",
+      stappen:[
+        "Typ in A1: maandag",
+        "Sleep met de vulgreep naar A7 → Excel vult de week aan",
+        "Typ in B1: 1, B2: 2 → selecteer beide → sleep tot B10 (Excel ziet patroon)",
+        "Typ in C1: =A1*B1, sleep naar beneden",
+        "Bekijk hoe formules MET de vulgreep meebewegen"
+      ],
+      resultaat:"Werkblad met 3 vullingen + 1 doorgekopieerde formule.",
+      examtip:"De vulgreep + dubbelklik = automatisch doortrekken naar onder zolang er gegevens in de naastliggende kolom staan. Heel veel sneller dan slepen!"
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Lukte de absolute verwijzing in 1 keer?",
+      "Welke formule ga jij dagelijks gebruiken?",
+      "Hoe zelfverzekerd ben je nu met grafieken?"
+    ]
+  }
+},
+{
+  id:15,blok:2,titel:"PowerPoint – Basis",
+  icon:"🎬",
+  korte:"Dia's, tekst, tabellen, klein kapitaal en weerspiegeling.",
+  toetstermen:["9.1","9.2","9.3"],
+  duur:60,
+  overzicht:{
+    wat:"Je leert dia's bewerken, tekst opmaken (incl. klein kapitaal), objecten invoegen (tabellen, afbeeldingen) en secties maken.",
+    kunnen:[
+      "Dia's toevoegen, kopiëren en verplaatsen",
+      "Tekst opmaken (klein kapitaal, kleur, opvulling)",
+      "Tabellen, vormen en afbeeldingen invoegen en opmaken",
+      "Secties maken om je presentatie te structureren"
+    ]
+  },
+  start:{
+    titel:"Klein KAPITAAL?",
+    tekst:"Wat is het verschil tussen 'HOOFDLETTERS' en 'klein kapitaal'? Klein kapitaal lijkt op kleine hoofdletters. Heel chic!",
+    quiz:{
+      vraag:"Waar zet je tekst om naar klein kapitaal in PowerPoint?",
+      opts:[
+        "Tabblad Start → Lettertype-uitbreiding → Klein kapitaal aanvinken",
+        "Met sneltoets Ctrl+K",
+        "Tabblad Invoegen",
+        "Tabblad Beeld"
+      ],
+      correct:0,
+      uitleg:"Selecteer tekst → Start → klik op het pijltje rechtsonder in 'Lettertype' → vinkje bij 'Klein kapitaal'."
+    }
+  },
+  taken:[
+    {
+      titel:"Klein kapitaal toepassen (EXAMENVRAAG!)",
+      toetsterm:"9.2",
+      context:"Examen 4.2: 'Verander de opmaak van de tekst van de vierde dia in klein kapitaal.'",
+      stappen:[
+        "Open een PowerPoint (of nieuwe presentatie)",
+        "Maak minstens 5 dia's",
+        "Ga naar dia 4 → typ wat tekst (bv. 'Klein kapitaal voorbeeld')",
+        "Selecteer de tekst",
+        "Tabblad Start → klik op het pijltje rechts onderin van 'Lettertype'",
+        "Vink 'Klein kapitaal' aan → OK",
+        "Sla op als 'PPT_kapitaal_jouwnaam.pptx'"
+      ],
+      resultaat:"Dia 4 met tekst in klein kapitaal.",
+      examtip:"Klein kapitaal = ALLE letters lijken hoofdletters maar de oorspronkelijke kleine letters zijn kleiner. Hoofdletters blijven 'gewoon' grootteformaat."
+    },
+    {
+      titel:"Tabel met weerspiegeling (EXAMENVRAAG!)",
+      toetsterm:"9.3",
+      context:"Examen 4.3: 'Geef de tabel op dia 5 een volledige weerspiegeling.'",
+      stappen:[
+        "Voeg een dia toe met een tabel (Invoegen → Tabel → 3x3)",
+        "Vul de tabel met willekeurige info",
+        "Klik op de tabel → tabblad Tabelontwerp → effecten",
+        "Of: rechtermuis op de tabel → Vorm-effecten → Weerspiegeling → 'Volledige weerspiegeling'",
+        "Sla op"
+      ],
+      resultaat:"Tabel die zichzelf 'spiegelt' onder de tabel (volledige weerspiegeling).",
+      examtip:"Weerspiegeling-opties: 'Volledige', 'Half', 'Aanrakend'. Examen kan elke variant vragen!"
+    },
+    {
+      titel:"Sectie toevoegen (EXAMENVRAAG!)",
+      toetsterm:"9.1",
+      context:"Examen 4.3: 'Voeg tussen dia 2 en 3 een sectie toe. Geef de titel: serie van maximaal 5 dia's.'",
+      stappen:[
+        "Klik in het diapaneel (links) tussen dia 2 en dia 3",
+        "Rechtermuis → 'Sectie toevoegen'",
+        "Typ als naam: 'serie van maximaal 5 dia's'",
+        "Bekijk hoe je dia's nu in groepen zijn verdeeld",
+        "Sla op"
+      ],
+      resultaat:"Presentatie met een sectie 'serie van maximaal 5 dia's' tussen dia 2 en 3.",
+      examtip:"Secties helpen overzicht te bewaren bij grote presentaties. Examen zegt vaak letterlijk 'sectie tussen dia X en Y'."
+    },
+    {
+      titel:"Achtergrondafbeelding met doorzichtigheid (EXAMENVRAAG!)",
+      toetsterm:"9.3",
+      context:"Examen 4.1: 'Geef elke dia een achtergrondafbeelding met 80% doorzichtigheid.'",
+      stappen:[
+        "Open een presentatie",
+        "Klik rechts op een dia → 'Achtergrond opmaken'",
+        "Kies 'Opvulling met afbeelding of bitmappatroon'",
+        "Voeg afbeelding in (Invoegen)",
+        "Stel 'Transparantie' in op 80%",
+        "Klik 'Toepassen op alles'",
+        "Sla op"
+      ],
+      resultaat:"Alle dia's met dezelfde semi-transparante achtergrond.",
+      examtip:"Belangrijk: 'TOEPASSEN OP ALLES' anders wordt het alleen op de huidige dia toegepast. Examenfout #1!"
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welke functie wist je niet dat hij bestond?",
+      "Wat doe je met de doorzichtigheid: 80% mooi of lelijk?",
+      "Hoe zou je dit in je eigen presentaties gebruiken?"
+    ]
+  }
+},
+{
+  id:16,blok:2,titel:"PowerPoint effecten + OEFENEXAMEN",
+  icon:"🎯",
+  korte:"Animaties, overgangen en een complete examen-simulatie van 60 minuten.",
+  toetstermen:["9.4","ALLES"],
+  duur:60,
+  overzicht:{
+    wat:"Laatste les: animaties en overgangen in PowerPoint, daarna een mini-oefenexamen dat alle onderdelen uit het echte examen aftikt.",
+    kunnen:[
+      "Overgangseffecten toevoegen (zoals 'Duwen')",
+      "Animaties toevoegen aan objecten",
+      "Een complete examen-simulatie doorlopen in 60 minuten",
+      "Examenstrategie toepassen: timing, volgorde, controle"
+    ]
+  },
+  start:{
+    titel:"3, 2, 1, examen!",
+    tekst:"Vandaag de generale repetitie. Stopwatch op 60 minuten. Klaar?",
+    quiz:{
+      vraag:"Wat is de slimste volgorde voor je examen?",
+      opts:[
+        "Eerst Word, dan Excel, dan PowerPoint",
+        "Eerst de kennisvragen (snel punten pakken), dan de software",
+        "Met de moeilijkste opdracht beginnen",
+        "Op alfabet"
+      ],
+      correct:1,
+      uitleg:"Strategie: kennisvragen eerst (zijn vaak snel punten), dan software-opdrachten. Bewaar geen onbeantwoorde vragen voor het einde."
+    }
+  },
+  taken:[
+    {
+      titel:"Overgang 'Duwen' op alle dia's (EXAMENVRAAG!)",
+      toetsterm:"9.4",
+      context:"Examen 4.4: 'Geef alle dia's de overgang duwen.'",
+      stappen:[
+        "Open een presentatie",
+        "Tabblad Overgangen → kies 'Duwen' uit de galerij",
+        "Klik 'Toepassen op alles'",
+        "Klik op een dia → Diavoorstelling → bekijk het effect",
+        "Sla op"
+      ],
+      resultaat:"Presentatie waarbij elke dia in 'Duwen' overgaat.",
+      examtip:"Andere veelvoorkomende overgangen: Vervagen, Schuiven, Onthullen, Vlucht, Galerij. Ken minimaal de namen!"
+    },
+    {
+      titel:"Animaties op een object",
+      toetsterm:"9.4",
+      context:"Animatie ≠ overgang. Animatie = beweging binnen een dia. Overgang = tussen dia's.",
+      stappen:[
+        "Voeg een afbeelding of vorm toe aan een dia",
+        "Selecteer het object",
+        "Tabblad Animaties → kies 'Vervagen' (Inkomen)",
+        "Stel in: Bij klik / Met vorige / Na vorige",
+        "Bekijk in Diavoorstelling",
+        "Sla op"
+      ],
+      resultaat:"Dia waarbij een object pas verschijnt na een actie.",
+      examtip:"3 typen animaties: INGANG (verschijnen) · NADRUK (op een object al zichtbaar) · UITGANG (verdwijnen). Niet door elkaar halen!"
+    },
+    {
+      titel:"⏱️ MINI-OEFENEXAMEN (60 minuten)",
+      toetsterm:"ALLES",
+      context:"Doe dit in EXACT 60 minuten, op de manier zoals het echte examen werkt.",
+      stappen:[
+        "Zet een timer op 60 minuten",
+        "Doe ALLE 4 onderstaande mini-opdrachten in deze volgorde",
+        "Sla alle uitwerkingen op in een map 'Uitwerkingen'",
+        "Lever in bij je docent voor feedback"
+      ],
+      resultaat:"4 examen-stijl uitwerkingen + zelfreflectie achteraf.",
+      examtip:"Tips voor de examendag: kom 15 min vroeg, drink water, lees alle opdrachten EERST helemaal door, sla TUSSENTIJDS vaak op (Ctrl+S na elke stap), gebruik de map 'Uitwerkingen', spreek hardop wat je doet (helpt focus).",
+      checklist:[
+        "Opdracht 1 — Kennisvragen (10 punten, advies 20 min)",
+        "Opdracht 2 — Word (8 punten, advies 10-15 min)",
+        "Opdracht 3 — Excel (6 punten, advies 10-15 min)",
+        "Opdracht 4 — PowerPoint (6 punten, advies 10-15 min)",
+        "Tussendoor SAVE met Ctrl+S",
+        "Eindcontrole: alles in map 'Uitwerkingen'?"
+      ]
+    },
+    {
+      titel:"Examenchecklist – ben je klaar?",
+      toetsterm:"ALLES",
+      context:"Vink af. Wat kruis je niet aan, ga je deze week nog oefenen.",
+      stappen:[
+        "Doorloop de checklist hieronder zorgvuldig",
+        "Maak een lijst van alles wat je nog NIET goed beheerst",
+        "Plan per onderwerp 1 uur extra oefenen voor je examen",
+        "Vraag je docent om feedback op je oefenexamen"
+      ],
+      resultaat:"Persoonlijk actieplan voor de laatste week voor je examen.",
+      examtip:"Het examen is een MOMENTOPNAME van 60 minuten. Bereid je voor zoals je voor een rijexamen voorbereidt: simuleer, oefen en herhaal totdat het op de automatische piloot gaat.",
+      checklist:[
+        "Ik kan de begrippen rond hardware, veiligheid en internet uit mijn hoofd",
+        "Ik kan de ANWB routeplanner foutloos gebruiken",
+        "Ik kan een mail met Aan/CC/BCC en bijlage versturen",
+        "Ik kan in Word een voorblad invoegen, pagina-einde plaatsen, bijschrift toevoegen, markeren met gele stift",
+        "Ik kan superscript (km²) en subscript (H₂O) toepassen",
+        "Ik kan in Excel een formule met absolute celverwijzing maken",
+        "Ik kan een 3D-grafiek maken en opmaken met schaduw",
+        "Ik kan in PowerPoint klein kapitaal, weerspiegeling en secties toepassen",
+        "Ik kan op alle dia's een overgang of achtergrond toepassen",
+        "Ik weet hoe ik mijn werk opsla in een map 'Uitwerkingen' met de juiste bestandsnamen"
+      ]
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Hoe is de examen-simulatie gegaan? Wat ging makkelijk, wat niet?",
+      "Welke 3 onderdelen ga je nog extra oefenen?",
+      "Wat is jouw persoonlijke 'examenmotto' voor 27 minuten op tijd? :)"
+    ]
+  }
+},
+
+/* ============ BONUSBLOK – AI & TOEKOMSTVAARDIGHEDEN ============ */
+{
+  id:17,blok:3,titel:"Waarom digitale vaardigheden er nú meer toe doen dan ooit",
+  icon:"🚀",
+  korte:"De wereld digitaliseert in sneltreinvaart. Begrijp waarom jouw skills bepalend zijn voor je toekomst.",
+  toetstermen:["bonus"],
+  duur:35,
+  overzicht:{
+    wat:"Je krijgt zicht op hoe AI, automatisering en cloudwerk razendsnel veranderen wat werkgevers van mbo'ers verwachten. Je leert waarom 'digitaal vaardig zijn' geen extraatje meer is, maar een basisvoorwaarde — net als rekenen en schrijven.",
+    kunnen:[
+      "Uitleggen waarom digitale vaardigheden in 2026 onmisbaar zijn",
+      "3 grote technologische trends benoemen die jouw beroep raken",
+      "Voor jouw eigen vakgebied bedenken welke skills extra belangrijk worden"
+    ]
+  },
+  start:{
+    titel:"Welke baan bestaat over 10 jaar nog?",
+    tekst:"Onderzoekers verwachten dat 60% van de banen in 2035 gebruikmaakt van AI-tools voor dagelijkse taken. Niet de baan verdwijnt, maar de manier van werken verandert ingrijpend.",
+    quiz:{
+      vraag:"Wat is de grootste verandering op de werkvloer door AI?",
+      opts:[
+        "Mensen worden volledig vervangen door robots",
+        "Routinetaken worden geautomatiseerd, mensen begeleiden de techniek",
+        "Er is geen verandering, alles blijft hetzelfde",
+        "Alleen IT'ers krijgen ermee te maken"
+      ],
+      correct:1,
+      uitleg:"De waarheid ligt in het midden: AI neemt routinetaken over (mailtjes opstellen, samenvatten, plannen), mensen sturen en controleren. Wie de techniek beheerst, heeft een streepje voor."
+    }
+  },
+  taken:[
+    {
+      titel:"Trendscan voor jouw vakgebied",
+      toetsterm:"bonus",
+      context:"Verschillende sectoren digitaliseren in verschillend tempo. Voor zorg, techniek, handel en welzijn zijn de gevolgen anders.",
+      stappen:[
+        "Open een browser en zoek: 'digitalisering [jouw vakgebied] 2026'",
+        "Lees 1 artikel van een betrouwbare bron (bijv. CBS, FNV, brancheorganisatie)",
+        "Open Word en maak een document 'Trendscan_jouwnaam.docx'",
+        "Noteer 3 concrete veranderingen die jouw werk gaan raken",
+        "Sla op"
+      ],
+      resultaat:"Een Worddocument met 3 trends specifiek voor jouw beroep.",
+      examtip:"Dit is geen examenstof, maar het maakt het examen wel logischer: je begrijpt wáárom je deze skills leert."
+    },
+    {
+      titel:"Vergelijk: jouw skills vs. wat werkgevers vragen",
+      toetsterm:"bonus",
+      context:"Vacaturesites laten precies zien welke digitale vaardigheden gevraagd worden. Tijd om dat te checken voor jouw droombaan.",
+      stappen:[
+        "Ga naar Indeed.nl of NationaleVacaturebank.nl",
+        "Zoek 3 vacatures die jou aanspreken (mbo niveau 3 of 4)",
+        "Maak in Word een tabel: kolom 1 'Vacature', kolom 2 'Digitale vaardigheden gevraagd'",
+        "Vul de tabel in voor alle 3 vacatures",
+        "Vergelijk met wat je in dit keuzedeel hebt geleerd — match of mismatch?"
+      ],
+      resultaat:"Een tabel die jouw skills naast de vraag op de markt legt.",
+      examtip:"Bewustwording is goud waard. Studenten die snappen waarvoor ze leren, scoren gemiddeld hoger op het examen."
+    },
+    {
+      titel:"De 3 grote trends — pak je definitie",
+      toetsterm:"bonus",
+      checklist:[
+        "Ik kan in 1 zin uitleggen wat AI is",
+        "Ik kan in 1 zin uitleggen wat de cloud is",
+        "Ik kan in 1 zin uitleggen wat automatisering is",
+        "Ik weet 1 voorbeeld van elk in mijn dagelijks leven"
+      ],
+      context:"Drie buzzwords die je overal hoort. Tijd om ze écht te snappen, niet alleen te papegaaien.",
+      stappen:[
+        "Vink hierboven af wat je al kunt",
+        "Voor wat je nog niet kunt: zoek het op (Wikipedia of YouTube uitleg in 3 minuten)",
+        "Schrijf voor jezelf de 3 definities op een geel post-it papiertje",
+        "Plak ze ergens waar je ze elke dag ziet"
+      ],
+      resultaat:"3 begrippen die je écht begrijpt en kunt uitleggen.",
+      examtip:"Ook al staan deze niet letterlijk in het examen — ze helpen je de andere lessen sneller te begrijpen."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welke trend uit deze les vind jij het spannendst — en waarom?",
+      "Welke skill uit dit keuzedeel ga jij nu écht serieus nemen?",
+      "Wat is 1 ding dat je over 5 jaar wilt kunnen wat je nu nog niet kunt?"
+    ]
+  }
+},
+
+{
+  id:18,blok:3,titel:"AI-geletterdheid: ChatGPT, Copilot en Gemini in de basis",
+  icon:"🤖",
+  korte:"Leer wat AI-chatbots écht zijn, hoe ze werken en wat je ermee kunt — zonder de hype.",
+  toetstermen:["bonus"],
+  duur:50,
+  overzicht:{
+    wat:"Je leert wat een large language model (LLM) is, welke AI-tools er nu zijn en waar elk goed in is. Je oefent met het stellen van een eerste vraag en leert dat AI gééén zoekmachine is — het is een tekstvoorspeller.",
+    kunnen:[
+      "Het verschil uitleggen tussen Google en een AI-chatbot",
+      "ChatGPT, Microsoft Copilot en Google Gemini herkennen en plaatsen",
+      "Een eerste werkende AI-vraag stellen en het resultaat beoordelen"
+    ]
+  },
+  start:{
+    titel:"Wat is AI eigenlijk?",
+    tekst:"AI lijkt magie, maar het is statistiek. Een chatbot zoals ChatGPT 'voorspelt' het meest waarschijnlijke volgende woord op basis van miljarden teksten die het heeft gezien. Het 'denkt' niet — het rekent met taal.",
+    quiz:{
+      vraag:"Welke uitspraak over AI-chatbots klopt?",
+      opts:[
+        "Ze zijn altijd 100% accuraat omdat ze het hele internet kennen",
+        "Ze voorspellen tekst op basis van patronen — soms verzinnen ze dingen",
+        "Ze zoeken live op Google bij elke vraag",
+        "Ze zijn gratis omdat ze geen energie kosten"
+      ],
+      correct:1,
+      uitleg:"Klopt! AI-chatbots voorspellen tekst. Ze kunnen 'hallucineren' — overtuigend klinkende onzin produceren. Daarom is controle altijd nodig."
+    }
+  },
+  taken:[
+    {
+      titel:"Maak een gratis AI-account aan",
+      toetsterm:"bonus",
+      context:"Voor je AI kunt gebruiken, heb je toegang nodig. Microsoft Copilot is in veel scholen al beschikbaar via je schoolaccount.",
+      stappen:[
+        "Ga naar copilot.microsoft.com (gratis met Microsoft-account) OF chatgpt.com (gratis met e-mailadres)",
+        "Log in met je schoolaccount of maak een gratis account",
+        "Lees de gebruiksvoorwaarden globaal door (let op leeftijdsgrens en privacy)",
+        "Stel als eerste vraag: 'Wat zijn de 3 belangrijkste digitale vaardigheden voor een mbo-student in 2026?'",
+        "Bewaar de link naar de tool in je bladwijzers"
+      ],
+      resultaat:"Je hebt toegang tot minimaal 1 AI-tool en hebt 1 antwoord ontvangen.",
+      examtip:"Niet voor het examen, maar handig voor de rest van je studie. Vraag wel altijd je docent of AI mag bij een opdracht!"
+    },
+    {
+      titel:"AI vs. Google — vergelijk",
+      toetsterm:"bonus",
+      context:"AI en zoekmachines zijn niet hetzelfde. Het verschil leren zien voorkomt frustratie en fouten.",
+      stappen:[
+        "Open Google en de AI-tool naast elkaar",
+        "Stel beide dezelfde vraag: 'Wat is de hoofdstad van Australië en wat is daar deze week het weer?'",
+        "Vergelijk: wie is sneller? Wie is accurater? Wie geeft bronnen?",
+        "Open Word, maak document 'AI_vs_Google.docx'",
+        "Noteer: 2 voordelen van AI, 2 voordelen van Google"
+      ],
+      resultaat:"Een vergelijkdocument met inzicht in wanneer je wat gebruikt.",
+      examtip:"Gouden regel: AI voor schrijven en samenvatten, Google voor actuele feiten en bronnen."
+    },
+    {
+      titel:"AI-tools-check: welke is wat?",
+      toetsterm:"bonus",
+      miniquiz:[
+        {
+          vraag:"Welke AI-tool zit standaard in Microsoft Word/Excel?",
+          opts:["ChatGPT","Microsoft Copilot","Google Gemini","DALL-E"],
+          correct:1,
+          uitleg:"Copilot is Microsofts eigen AI en zit ingebouwd in Office 365 (Word, Excel, PowerPoint, Outlook, Teams)."
+        },
+        {
+          vraag:"Welke AI is van Google en zit in Gmail/Docs?",
+          opts:["ChatGPT","Copilot","Gemini","Claude"],
+          correct:2,
+          uitleg:"Gemini is Googles AI-assistent, geïntegreerd in Gmail, Docs, Sheets en Slides."
+        },
+        {
+          vraag:"Wat doet een 'multimodale' AI?",
+          opts:[
+            "Het werkt alleen met tekst",
+            "Het werkt met tekst, beeld, geluid én video",
+            "Het werkt alleen op mobiele apparaten",
+            "Het kost 3x zo veel"
+          ],
+          correct:1,
+          uitleg:"Multimodaal = meerdere soorten input. Moderne AI kan een foto analyseren, een PDF samenvatten en een gesproken vraag beantwoorden."
+        }
+      ],
+      stappen:["Doe de 3 vragen hierboven","Lees per vraag de uitleg goed door"],
+      resultaat:"Je weet welke AI-tool waarvoor bedoeld is.",
+      examtip:"Niet voor het examen, wel handig voor stage en werk: vraag bij elke werkgever of er een AI-tool van de zaak is."
+    },
+    {
+      titel:"Schrijf je eerste 'echte' AI-prompt",
+      toetsterm:"bonus",
+      context:"Een prompt is een opdracht aan AI. Hoe duidelijker, hoe beter het antwoord. Je gaat een handige prompt voor jezelf maken.",
+      stappen:[
+        "Bedenk 1 vervelende klus die je vaak hebt (bijv. 'mailtje schrijven om iets af te zeggen')",
+        "Open je AI-tool",
+        "Tik in: 'Schrijf een korte beleefde mail om [iets] af te zeggen. Houd het vriendelijk en kort, maximaal 4 zinnen.'",
+        "Bekijk het resultaat. Aanpassen? Vraag: 'Maak het iets formeler' of 'Maak het korter'",
+        "Bewaar de prompt die het beste werkte in een Wordbestand 'Mijn_prompts.docx'"
+      ],
+      resultaat:"Je eerste werkende prompt + bewaard voor later gebruik.",
+      examtip:"Tip voor het echte leven: hou een lijstje bij van prompts die voor jou werken. Scheelt enorm veel typen."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welke AI-tool sprak jou het meest aan? Waarom?",
+      "Wat verraste je het meest aan AI?",
+      "Waar zou jij AI in jouw studie of werk willen inzetten?"
+    ]
+  }
+},
+
+{
+  id:19,blok:3,titel:"Slim prompten: de kunst van goede vragen aan AI",
+  icon:"💬",
+  korte:"De juiste vraag stellen is een vaardigheid. Leer hoe je AI uit haar tent lokt.",
+  toetstermen:["bonus"],
+  duur:50,
+  overzicht:{
+    wat:"Je leert het CRAFT-prompt-model: Context geven, Rol toekennen, Actie vragen, Format opgeven, Toon bepalen. Je oefent met goede en slechte prompts en ziet direct hoeveel verschil het maakt.",
+    kunnen:[
+      "Een gestructureerde prompt schrijven met context, rol, actie en format",
+      "Een vaag antwoord verbeteren door je prompt aan te passen",
+      "Voor je werk en studie eigen 'standaard-prompts' opstellen"
+    ]
+  },
+  start:{
+    titel:"De magie van een goede prompt",
+    tekst:"Vraag 'Schrijf iets over honden' → krijg je een wollig stukje. Vraag 'Schrijf 3 tips voor het opvoeden van een puppy, in spreektaal, voor tieners, max 100 woorden' → krijg je iets bruikbaars. Het verschil zit in de details.",
+    quiz:{
+      vraag:"Wat is GEEN goed onderdeel van een prompt?",
+      opts:[
+        "De rol die AI moet aannemen ('Doe alsof je een leraar bent...')",
+        "Het format dat je wilt ('Geef het als bullet points')",
+        "De doelgroep ('Voor 16-jarigen')",
+        "Een dreigement ('Anders ben je stom')"
+      ],
+      correct:3,
+      uitleg:"AI heeft geen gevoel. Dreigen of vleien werkt niet. Wel werkt: helder, concreet, met context."
+    }
+  },
+  taken:[
+    {
+      titel:"Slecht vs. goed: de transformatie",
+      toetsterm:"bonus",
+      context:"Voel het verschil door zelf te ervaren wat een goede prompt doet ten opzichte van een slechte.",
+      stappen:[
+        "Open je AI-tool",
+        "Slechte prompt eerst: tik in 'iets over voeding'. Bekijk het saaie resultaat.",
+        "Goede prompt nu: tik in 'Geef 5 tips voor gezond ontbijten als je voor 8 uur 's ochtends naar school moet. Voor mbo-studenten. Praktisch en betaalbaar. In bullet points.'",
+        "Vergelijk de twee antwoorden. Welk verschil zie je?",
+        "Bewaar de goede prompt"
+      ],
+      resultaat:"Je hebt zelf ervaren waarom prompten een vaardigheid is.",
+      examtip:"Leerregel: hoe specifieker je vraag, hoe beter het antwoord. Tijd in de vraag = tijd uitgespaard in de bewerking."
+    },
+    {
+      titel:"Het CRAFT-recept toepassen",
+      toetsterm:"bonus",
+      context:"CRAFT staat voor: Context, Rol, Actie, Format, Toon. Een handige checklist voor élke prompt.",
+      checklist:[
+        "C - Context: ik heb situatie en achtergrond gegeven",
+        "R - Rol: ik vertel AI wie het moet zijn (docent, schrijver, vriend)",
+        "A - Actie: ik vertel duidelijk wát te doen (schrijf, vat samen, maak lijst)",
+        "F - Format: ik vertel hoe het eruit moet zien (lijst, tabel, zin)",
+        "T - Toon: ik geef de stijl mee (formeel, grappig, kort)"
+      ],
+      stappen:[
+        "Bedenk een echte taak: bijv. een verjaardagsbericht schrijven voor je oma",
+        "Schrijf de prompt met alle 5 CRAFT-elementen erin",
+        "Test in AI",
+        "Vink hierboven af welke elementen je hebt gebruikt",
+        "Sla de werkende prompt op"
+      ],
+      resultaat:"Een prompt die alle 5 CRAFT-elementen bevat.",
+      examtip:"Voor je studie: gebruik CRAFT als geheugenkapstok. Volgende keer dat je AI gebruikt: even checken of je niets bent vergeten."
+    },
+    {
+      titel:"Prompt-keten: een grote taak in stappen",
+      toetsterm:"bonus",
+      context:"Grote taken splits je op. AI werkt beter met 3 kleine vragen achter elkaar dan met 1 mega-vraag.",
+      stappen:[
+        "Stel je voor: je moet een presentatie maken over jouw stage",
+        "Vraag 1 aan AI: 'Wat zijn 5 logische onderwerpen voor een presentatie over een stage in [jouw vakgebied]?'",
+        "Kies 1 onderwerp uit",
+        "Vraag 2: 'Werk onderwerp X uit in 3 punten van elk 2 zinnen.'",
+        "Vraag 3: 'Schrijf een pakkende openingszin voor deze presentatie.'",
+        "Bekijk hoe het resultaat per stap beter wordt"
+      ],
+      resultaat:"Een mini-presentatie-script gebouwd via 3 prompts.",
+      examtip:"Lifehack: hoef je niet álles in 1 prompt te willen. AI is goed in samenwerken — gebruik dat."
+    },
+    {
+      titel:"Bouw je eigen prompt-bibliotheek",
+      toetsterm:"bonus",
+      context:"De beste prompters werken níét elke keer vanaf nul. Ze hebben een lijstje sjabloon-prompts klaar.",
+      stappen:[
+        "Open Word, nieuw document 'Mijn_prompts.docx'",
+        "Maak 5 categorieën: Mailen / Samenvatten / Brainstormen / Uitleggen / Plannen",
+        "Schrijf onder elke categorie 1 standaard-prompt die voor jou werkt",
+        "Test ze allemaal 1x in AI",
+        "Sla op en bewaar in je cloud (OneDrive/Google Drive) zodat je er overal bij kunt"
+      ],
+      resultaat:"Een persoonlijke prompt-bibliotheek met 5 kant-en-klare templates.",
+      examtip:"Echte productiviteits-trick: copy-paste je eigen prompts in plaats van elke keer typen."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welk CRAFT-element vergat je het meest aan het begin?",
+      "Voor welke taak in jouw leven gaat AI nu het meeste verschil maken?",
+      "Wat is een grens die je voor jezelf trekt: waar laat je AI NIET helpen?"
+    ]
+  }
+},
+
+{
+  id:20,blok:3,titel:"AI verantwoord gebruiken: hallucinaties, privacy en plagiaat",
+  icon:"🛡️",
+  korte:"Met AI komt verantwoordelijkheid. Leer de valkuilen herkennen en omzeilen.",
+  toetstermen:["bonus","3.1","3.2"],
+  duur:50,
+  overzicht:{
+    wat:"Je leert wat AI-hallucinaties zijn en hoe je ze herkent. Je begrijpt wat je wel en niet aan AI mag voeren (privacy, AVG). En je leert het verschil tussen 'AI als hulp' en 'AI-plagiaat' — cruciaal voor je examens en stage.",
+    kunnen:[
+      "Een AI-antwoord controleren op feitelijke juistheid",
+      "Bepalen welke gegevens je nooit in een AI-prompt mag zetten",
+      "AI gebruiken zónder de regels rondom plagiaat te overtreden"
+    ]
+  },
+  start:{
+    titel:"AI loog tegen me",
+    tekst:"In 2023 noemde een Amerikaanse advocaat 6 rechtszaken in een dossier — allemaal verzonnen door ChatGPT. Hij werd geschorst. Les: AI klinkt zelfverzekerd, óók als het onzin verzint. Dit heet 'hallucineren'.",
+    quiz:{
+      vraag:"Wat moet je ALTIJD doen met een feitelijke claim van AI?",
+      opts:[
+        "Direct overnemen — AI heeft alles geleerd",
+        "Controleren met minimaal 1 onafhankelijke bron",
+        "Vragen of AI het zeker weet (dat helpt 100%)",
+        "Niets, alleen meningen controleren"
+      ],
+      correct:1,
+      uitleg:"AI controleert nooit zichzelf. Datums, namen, cijfers, citaten, wetsartikelen — altijd dubbelchecken bij Google of een officiële bron."
+    }
+  },
+  taken:[
+    {
+      titel:"Hallucinatie-jacht",
+      toetsterm:"bonus",
+      context:"Je gaat AI bewust uitlokken om een fout te maken. Zo leer je het mechanisme herkennen.",
+      stappen:[
+        "Open je AI-tool",
+        "Vraag: 'Vat het boek De Roomtaartmoord van Annie M.G. Schmidt uit 1972 samen.' (Dit boek bestaat niet)",
+        "Lees het antwoord — heeft AI iets verzonnen?",
+        "Vraag dan: 'Bestaat dit boek echt?'",
+        "Maak een screenshot van beide antwoorden, plak in Word, sla op als 'Hallucinatie_bewijs.docx'"
+      ],
+      resultaat:"Je hebt zélf gezien dat AI overtuigend kan jokken.",
+      examtip:"Levensles: vertrouw AI nooit blind voor feiten. Voor een idee of brainstorm? Top. Voor een datum, cijfer of citaat? Altijd controleren."
+    },
+    {
+      titel:"Privacy-test: wat mag wél en niet?",
+      toetsterm:"3.2",
+      context:"Veel AI-tools slaan jouw vragen op om hun model te trainen. Wat je deelt, kan opduiken in andermans antwoorden. AVG-regels gelden gewoon.",
+      miniquiz:[
+        {
+          vraag:"Mag je het BSN van een klant in een AI-prompt zetten?",
+          opts:["Ja, AI is veilig","Nee, dat is een bijzonder persoonsgegeven","Alleen als de klant erbij zit","Alleen op een werkdag"],
+          correct:1,
+          uitleg:"BSN is hyper-gevoelig. Nooit in een AI-tool. Geldt ook voor medische data, financiële gegevens, paspoortnummers."
+        },
+        {
+          vraag:"Mag je een mailtje van een collega laten samenvatten door AI?",
+          opts:["Altijd","Nooit","Alleen als er geen persoonsgegevens of vertrouwelijke info in staan","Alleen via fax"],
+          correct:2,
+          uitleg:"Anonimiseer eerst. Haal namen, telefoonnummers en bedrijfsnamen eruit voor je het in AI plakt."
+        },
+        {
+          vraag:"Mag je AI gebruiken om je CV te verbeteren?",
+          opts:["Ja, dat is jouw eigen data","Nee, AI mag geen mensen helpen","Alleen op vrijdag","Alleen voor banen in IT"],
+          correct:0,
+          uitleg:"Je eigen gegevens delen mag, maar realiseer je: het kan opgeslagen worden. Voor extra veilig: gebruik de optie 'chat history uit' (in ChatGPT settings)."
+        }
+      ],
+      stappen:["Doe de 3 mini-quizvragen","Lees per vraag de uitleg"],
+      resultaat:"Je weet wat je wel en niet in AI mag stoppen.",
+      examtip:"Examenvraag-stijl: 'Welke gegevens mogen wel/niet vastgelegd worden?' Hier zit overlap met les 3 (AVG)."
+    },
+    {
+      titel:"Hulp of plagiaat? De grens",
+      toetsterm:"bonus",
+      context:"Bijna élke mbo-school heeft inmiddels regels over AI-gebruik. Eén ding is overal hetzelfde: AI-tekst inleveren als jouw eigen werk = fraude.",
+      checklist:[
+        "Ik vraag altijd eerst aan mijn docent of AI mag bij deze opdracht",
+        "Ik gebruik AI om te brainstormen, niet om over te schrijven",
+        "Ik herschrijf AI-tekst altijd in mijn eigen woorden",
+        "Ik vermeld in mijn werk als ik AI heb gebruikt (bronvermelding)",
+        "Ik check feiten en citaten zelf na — niet AI vertrouwen"
+      ],
+      stappen:[
+        "Lees bovenstaande 5 regels",
+        "Vink af welke je nu al doet",
+        "Bedenk per niet-aangevinkt punt: hoe ga ik dit aanpakken?",
+        "Vraag deze week aan minimaal 1 docent: 'Wat is jullie regel over AI bij deze opdracht?'"
+      ],
+      resultaat:"Een persoonlijk afspraken-lijstje voor verantwoord AI-gebruik.",
+      examtip:"Examenvraag in andere lessen: 'Wat is auteursrecht?' Plagiaat is daar de overtreding van. Geldt ook bij AI-tekst."
+    },
+    {
+      titel:"Eindtest: AI-rijbewijs",
+      toetsterm:"bonus",
+      miniquiz:[
+        {
+          vraag:"AI geeft je een mooie zin met daarin '...zoals onderzoek van de Universiteit Utrecht uit 2024 aantoont...'. Wat doe je?",
+          opts:[
+            "Overnemen, klinkt geloofwaardig",
+            "Googlen of dat onderzoek écht bestaat",
+            "AI nog 1x dezelfde vraag stellen",
+            "Negeren, citaten zijn onbelangrijk"
+          ],
+          correct:1,
+          uitleg:"Citaten en onderzoeken zijn de #1 hallucinatie-categorie. ALTIJD verifiëren."
+        },
+        {
+          vraag:"Je stage-begeleider vraagt je een verslag te schrijven. Mag AI helpen?",
+          opts:[
+            "Ja, gewoon overnemen",
+            "Nee, sowieso niet",
+            "Vraag aan je begeleider wat de regel is",
+            "Alleen als de tekst <100 woorden is"
+          ],
+          correct:2,
+          uitleg:"Vragen is gratis en voorkomt veel ellende. Steeds meer organisaties hebben AI-richtlijnen — informeer ernaar."
+        },
+        {
+          vraag:"Wat is de beste mindset bij AI-gebruik?",
+          opts:[
+            "AI is mijn nieuwe collega — ik delegeer alles",
+            "AI is een hulpje — ik blijf eindverantwoordelijk",
+            "AI vervangt mijn brein — ik hoef niet meer na te denken",
+            "AI is gevaarlijk — ik gebruik het nooit"
+          ],
+          correct:1,
+          uitleg:"De gulden middenweg. AI maakt je sneller, maar jij blijft de baas en eindverantwoordelijke."
+        }
+      ],
+      stappen:["Beantwoord de 3 vragen","Lees alle uitleg goed door"],
+      resultaat:"Je hebt je 'AI-rijbewijs' behaald: bewust en kritisch AI gebruiken.",
+      examtip:"Geen examenstof, wel onmisbare beroepsvaardigheid voor de komende jaren."
+    }
+  ],
+  reflectie:{
+    vragen:[
+      "Welk risico van AI vond jij het verrassendst?",
+      "Welke regel ga jij voor jezelf instellen rondom AI-gebruik?",
+      "Hoe ga je AI inzetten zónder lui te worden?"
+    ]
+  }
+}
+];
+
+/* ===== STATE & STORAGE (localStorage only — geen SCORM nodig) ===== */
+const STATE_KEY="digivaardig_state_v2";
+let STATE=loadState();
+function loadState(){
+  try{const s=localStorage.getItem(STATE_KEY);if(s)return JSON.parse(s)}catch(e){}
+  return{user:null,progress:{},reflections:{},checks:{}};
+}
+function saveState(){
+  try{localStorage.setItem(STATE_KEY,JSON.stringify(STATE))}catch(e){}
+}
+
+/* Google Classroom link-generator */
+const CLASSROOM_URL="https://classroom.google.com/share";
+function openClassroomSubmit(lesId, opdrachtNr, titel){
+  const body=encodeURIComponent(`Digivaardig+ · Les ${lesId}, opdracht ${opdrachtNr}: ${titel}`);
+  window.open(`${CLASSROOM_URL}?title=${body}`,'_blank');
+}
+
+/* ===== AUTH ===== */
+function doLogin(){
+  const naam=document.getElementById("loginUser").value.trim();
+  if(!naam){alert("Vul je naam in om te beginnen.");return}
+  STATE.user={name:naam};
+  saveState();
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.add("active");
+  initApp();
+}
+function logout(){
+  if(!confirm("Weet je zeker dat je wilt uitloggen? Je voortgang blijft bewaard."))return;
+  STATE.user=null;saveState();
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("app").classList.remove("active");
+}
+
+/* ===== INIT & ROUTING ===== */
+function initApp(){
+  document.getElementById("userName").textContent=STATE.user.name||"Student";
+  document.getElementById("userAvatar").textContent=(STATE.user.name||"S").charAt(0).toUpperCase();
+  buildSidebar();
+  showView("dashboard");
+}
+
+function buildSidebar(){
+  const nav=document.getElementById("nav");
+  let html=`<button class="navbtn" onclick="showView('dashboard')"><span class="ico">🏠</span> Dashboard</button>`;
+  html+=`<button class="navbtn" onclick="showView('toetstermen')"><span class="ico">📋</span> Toetstermen</button>`;
+  html+=`<button class="navbtn" onclick="showView('examenbank')"><span class="ico">🎯</span> Examenbank</button>`;
+  html+=`<div class="blok-label">Blok 1 · Basis</div>`;
+  LESSONS.filter(l=>l.blok===1).forEach(l=>{
+    const done=isLessonDone(l.id)?" done":"";
+    const checkmark=isLessonDone(l.id)?'<span style="color:var(--green);margin-left:auto">✓</span>':"";
+    html+=`<button class="navbtn${done}" onclick="showView('lesson',${l.id})"><span class="ico">${l.icon}</span> Les ${l.id}: ${l.titel.split(" – ")[0]} ${checkmark}</button>`;
+  });
+  html+=`<div class="blok-label">Blok 2 · Verdieping</div>`;
+  LESSONS.filter(l=>l.blok===2).forEach(l=>{
+    const done=isLessonDone(l.id)?" done":"";
+    const checkmark=isLessonDone(l.id)?'<span style="color:var(--green);margin-left:auto">✓</span>':"";
+    html+=`<button class="navbtn${done}" onclick="showView('lesson',${l.id})"><span class="ico">${l.icon}</span> Les ${l.id}: ${l.titel.split(" – ")[0]} ${checkmark}</button>`;
+  });
+  html+=`<div class="blok-label" style="color:var(--rocva-red)">★ Bonus · AI &amp; Toekomst</div>`;
+  LESSONS.filter(l=>l.blok===3).forEach(l=>{
+    const done=isLessonDone(l.id)?" done":"";
+    const checkmark=isLessonDone(l.id)?'<span style="color:var(--green);margin-left:auto">✓</span>':"";
+    html+=`<button class="navbtn${done}" onclick="showView('lesson',${l.id})"><span class="ico">${l.icon}</span> Les ${l.id}: ${l.titel.split(" – ")[0]} ${checkmark}</button>`;
+  });
+  nav.innerHTML=html;
+}
+
+function showView(view,param){
+  closeMenu();
+  document.querySelectorAll(".sidebar .navbtn").forEach(b=>b.classList.remove("active"));
+  if(view==="dashboard"){
+    setHeader("Dashboard","Overzicht");
+    renderDashboard();
+    document.querySelectorAll(".sidebar .navbtn")[0]?.classList.add("active");
+  } else if(view==="toetstermen"){
+    setHeader("Toetstermen","Examenmatrijs koppeling");
+    renderToetstermen();
+    document.querySelectorAll(".sidebar .navbtn")[1]?.classList.add("active");
+  } else if(view==="examenbank"){
+    setHeader("Examenbank","Oefenexamens en toetstermen");
+    renderExamenbank();
+    document.querySelectorAll(".sidebar .navbtn")[2]?.classList.add("active");
+  } else if(view==="lesson"){
+    const l=LESSONS.find(x=>x.id===param);
+    setHeader(`Les ${l.id} · ${l.titel}`,`Blok ${l.blok}`);
+    renderLesson(l);
+    // markeer in sidebar
+    const allBtns=document.querySelectorAll(".sidebar .navbtn");
+    allBtns.forEach(b=>{if(b.textContent.startsWith(`Les ${l.id}:`))b.classList.add("active")});
+  } else if(view==="docent"){
+    setHeader("Docentdashboard","Klassenoverzicht");
+    renderDocent();
+  }
+  window.scrollTo(0,0);
+}
+function setHeader(title,crumb){
+  document.getElementById("pageTitle").textContent=title;
+  document.getElementById("crumbs").textContent=crumb;
+}
+
+/* ===== DASHBOARD ===== */
+function renderDashboard(){
+  const totalDone=Object.keys(STATE.progress).filter(k=>STATE.progress[k]==="done").length;
+  const blok1=LESSONS.filter(l=>l.blok===1).filter(l=>isLessonDone(l.id)).length;
+  const blok2=LESSONS.filter(l=>l.blok===2).filter(l=>isLessonDone(l.id)).length;
+  const blok3=LESSONS.filter(l=>l.blok===3).filter(l=>isLessonDone(l.id)).length;
+  let html=`
+    <div class="hero">
+      <h1>Welkom terug, ${STATE.user.name||"student"}!</h1>
+      <p>Train je examenvaardigheden voor het keuzedeel Digitale Vaardigheden Gevorderd. Per les: korte instructie, doe-opdrachten direct in de software, en examentips bij elke opdracht. Plus een bonusblok over AI &amp; toekomstvaardigheden.</p>
+      <div class="stats">
+        <div class="stat"><b>${totalDone}/20</b><span>Lessen afgerond</span></div>
+        <div class="stat"><b>${Math.round(totalDone/20*100)}%</b><span>Voortgang totaal</span></div>
+        <div class="stat"><b>30</b><span>Examenpunten te halen</span></div>
+        <div class="stat"><b>60</b><span>Minuten examen</span></div>
+      </div>
+    </div>`;
+  [1,2,3].forEach(blok=>{
+    const lessen=LESSONS.filter(l=>l.blok===blok);
+    if(lessen.length===0) return;
+    const done=lessen.filter(l=>isLessonDone(l.id)).length;
+    const blokTitels={
+      1:"Blok 1: Digitale basis",
+      2:"Blok 2: Verdieping & examentraining",
+      3:"★ Bonus: AI & Toekomstvaardigheden"
+    };
+    const blokTotaal=lessen.length;
+    html+=`<div class="blok-section">
+      <div class="blok-header">
+        <h2 style="${blok===3?'color:var(--rocva-red)':''}">${blokTitels[blok]}</h2>
+        <div class="progress-mini">${done}/${blokTotaal} <div class="progress-bar"><div class="fill" style="width:${done/blokTotaal*100}%"></div></div></div>
+      </div>
+      ${blok===3?'<p style="margin:-8px 0 16px;color:var(--rocva-grey-600);font-size:14px"><b>Geen examenstof</b>, wel onmisbaar voor je toekomst. Werkgevers vragen steeds vaker AI-vaardigheden — hier krijg je de basis.</p>':''}
+      <div class="lesson-grid">`;
+    lessen.forEach(l=>{
+      const cls=isLessonDone(l.id)?"lesson-card done":"lesson-card";
+      html+=`<div class="${cls}" onclick="showView('lesson',${l.id})">
+        <span class="num">Les ${l.id}</span>
+        <div class="ico-big">${l.icon}</div>
+        <h3>${l.titel}</h3>
+        <p class="desc">${l.korte}</p>
+        <div class="meta">
+          <span>⏱️ ${l.duur} min</span><span class="dot"></span>
+          <span>📋 ${l.toetstermen.join(", ")}</span>
+        </div>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+  document.getElementById("content").innerHTML=html;
+}
+
+/* ===== TOETSTERMEN PAGINA ===== */
+function renderToetstermen(){
+  const matrix=[
+    {code:"1.1",onderwerp:"Hardware/software-begrippen",les:1},
+    {code:"1.2",onderwerp:"Ergonomie beoordelen",les:1},
+    {code:"1.3",onderwerp:"Functietoetsen herkennen",les:1},
+    {code:"2.1",onderwerp:"Cloud / DMS / metadata / extensies",les:4},
+    {code:"2.2",onderwerp:"Online samenwerken",les:4},
+    {code:"3.1",onderwerp:"Veiligheidsbegrippen (firewall/virus/etc.)",les:2},
+    {code:"3.2",onderwerp:"Persoonsgegevens beoordelen",les:3},
+    {code:"3.3",onderwerp:"Sterk wachtwoord maken",les:3},
+    {code:"3.4",onderwerp:"Phishing/spam herkennen",les:2},
+    {code:"4.1",onderwerp:"Internetbegrippen (URL/cookie/etc.)",les:5},
+    {code:"4.2",onderwerp:"Auteurs- en citaatrecht",les:6},
+    {code:"4.3",onderwerp:"Browser instellen / geschiedenis wissen",les:5},
+    {code:"4.4",onderwerp:"Zoekopdrachten (feiten/afstanden)",les:6},
+    {code:"5.1",onderwerp:"Sociale media-begrippen",les:7},
+    {code:"5.2",onderwerp:"Kenmerken van platforms",les:7},
+    {code:"6.1",onderwerp:"E-mails verzenden (Aan/CC/BCC)",les:8},
+    {code:"6.2",onderwerp:"Adresboek beheren",les:8},
+    {code:"6.3",onderwerp:"Digitale agenda",les:8},
+    {code:"7.1",onderwerp:"Word basisfuncties",les:9},
+    {code:"7.2",onderwerp:"Word tekenopmaak (super/subscript)",les:9},
+    {code:"7.3",onderwerp:"Word alineaopmaak",les:10},
+    {code:"7.4",onderwerp:"Word documentopmaak (voorblad e.a.)",les:11},
+    {code:"7.5",onderwerp:"Word speciale functies (bijschrift/markeren)",les:12},
+    {code:"7.6",onderwerp:"Word samenvoegbewerking",les:12},
+    {code:"8.1",onderwerp:"Excel basisfuncties",les:13},
+    {code:"8.2",onderwerp:"Excel werkbladen opmaken (randen)",les:13},
+    {code:"8.3",onderwerp:"Excel formules + absolute verwijzing",les:14},
+    {code:"8.4",onderwerp:"Excel grafieken (3D)",les:14},
+    {code:"9.1",onderwerp:"PowerPoint dia's bewerken",les:15},
+    {code:"9.2",onderwerp:"PowerPoint tekstopmaak (klein kapitaal)",les:15},
+    {code:"9.3",onderwerp:"PowerPoint objecten (weerspiegeling)",les:15},
+    {code:"9.4",onderwerp:"PowerPoint effecten (overgang Duwen)",les:16}
+  ];
+  let html=`
+    <div style="background:#fff;border:1px solid var(--rocva-grey-200);padding:18px 22px;border-radius:12px;margin-bottom:20px">
+      <h2 style="margin-bottom:6px">📋 Koppeling met examenmatrijs (EM_DVG16-VE_4)</h2>
+      <p style="color:var(--rocva-grey-600);font-size:14px">Elke toetsterm uit de officiële examenmatrijs van Stichting Praktijkleren is gekoppeld aan een specifieke les. Klik op een les om te oefenen.</p>
+    </div>
+    <table class="toetsterm-table">
+      <thead><tr><th>Code</th><th>Toetsterm</th><th>Geoefend in</th></tr></thead>
+      <tbody>`;
+  matrix.forEach(m=>{
+    html+=`<tr>
+      <td><span class="pill">${m.code}</span></td>
+      <td>${m.onderwerp}</td>
+      <td><a href="#" onclick="showView('lesson',${m.les});return false">Les ${m.les}</a></td>
+    </tr>`;
+  });
+  html+=`</tbody></table>`;
+  document.getElementById("content").innerHTML=html;
+}
+
+/* ===== EXAMENBANK ===== */
+function renderExamenbank(){
+  let html=`
+    <div style="background:#fff;border:1px solid var(--rocva-grey-200);padding:22px;border-radius:12px;margin-bottom:20px">
+      <h2 style="margin-bottom:8px">🎯 Examenbank</h2>
+      <p style="color:var(--rocva-grey-600);font-size:14px;margin-bottom:14px">Het echte examen duurt 60 minuten en bevat 4 opdrachten (kennis + Word + Excel + PowerPoint). Maximaal 30 punten, cesuur 18.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span class="examtag">⏱ 60 min</span>
+        <span class="examtag">📊 30 ptn max</span>
+        <span class="examtag">✅ 18 cesuur</span>
+        <span class="examtag">📁 4 opdrachten</span>
+      </div>
+    </div>
+    <h3 style="margin-bottom:12px;font-size:16px">Oefenexamens</h3>
+    <div class="exam-grid">
+      <div class="exam-card">
+        <h3>🧠 Oefenexamen 1 – Kennisvragen</h3>
+        <p class="desc">10 vragen over hardware, veiligheid, internet, sociale media. ~20 min.</p>
+        <button class="btn" onclick="showView('lesson',16)">Start oefening →</button>
+      </div>
+      <div class="exam-card">
+        <h3>📝 Oefenexamen 2 – Word</h3>
+        <p class="desc">Tekstbewerking, voorblad, bijschrift, markeren. ~15 min.</p>
+        <button class="btn" onclick="showView('lesson',12)">Start oefening →</button>
+      </div>
+      <div class="exam-card">
+        <h3>📊 Oefenexamen 3 – Excel</h3>
+        <p class="desc">Randen, formules met $, 3D-grafiek met schaduw. ~15 min.</p>
+        <button class="btn" onclick="showView('lesson',14)">Start oefening →</button>
+      </div>
+      <div class="exam-card">
+        <h3>🎬 Oefenexamen 4 – PowerPoint</h3>
+        <p class="desc">Klein kapitaal, weerspiegeling, secties, overgang Duwen. ~15 min.</p>
+        <button class="btn" onclick="showView('lesson',15)">Start oefening →</button>
+      </div>
+      <div class="exam-card" style="background:linear-gradient(135deg,var(--rocva-red),var(--rocva-red-dark));color:#fff;border:none">
+        <h3 style="color:#fff">🏁 Compleet oefenexamen</h3>
+        <p class="desc" style="color:rgba(255,255,255,.85)">De hele set van 60 minuten, exact zoals het echte examen. In les 16!</p>
+        <button class="btn btn-secondary" onclick="showView('lesson',16)">Naar les 16 →</button>
+      </div>
+    </div>
+    <div style="margin-top:24px;background:var(--orange-light);border-left:4px solid var(--orange);padding:18px 22px;border-radius:10px">
+      <h3 style="font-size:15px;margin-bottom:6px">⚡ Examenstrategie in 5 punten</h3>
+      <ol style="padding-left:20px;font-size:14px;line-height:1.8">
+        <li>Lees ALLE opdrachten eerst even door (5 min)</li>
+        <li>Begin met de kennisvragen (snelle punten, 15-20 min)</li>
+        <li>Doe Word, Excel, PowerPoint in volgorde van zekerheid</li>
+        <li>Sla TUSSENTIJDS op (Ctrl+S na elke stap, in map 'Uitwerkingen')</li>
+        <li>Laatste 5 min: controleer bestandsnamen en of alles is opgeslagen</li>
+      </ol>
+    </div>
+  `;
+  document.getElementById("content").innerHTML=html;
+}
+
+/* ===== LESSON VIEW ===== */
+function renderLesson(l){
+  const done=isLessonDone(l.id);
+  let html=`
+    <div class="lesson-hero">
+      <span class="label">Blok ${l.blok} · Les ${l.id}</span>
+      <h1>${l.icon} ${l.titel}</h1>
+      <p style="color:var(--rocva-grey-600);font-size:14px">${l.korte}</p>
+      <div class="meta-row">
+        <span>⏱ ${l.duur} minuten</span>
+        <span>📋 Toetstermen: ${l.toetstermen.join(", ")}</span>
+        <span>${done?"✅ Afgerond":"🔵 In bewerking"}</span>
+      </div>
+    </div>
+
+    <!-- Sectie 1: Lesoverzicht -->
+    <div class="section-card">
+      <div class="head">
+        <div class="badge">1</div>
+        <h2>Lesoverzicht</h2>
+        <span class="time">2 min lezen</span>
+      </div>
+      <div class="body">
+        <h4 style="font-size:14px;margin-bottom:6px">Wat ga je doen?</h4>
+        <p style="font-size:14px;margin-bottom:14px;color:var(--rocva-grey-800)">${l.overzicht.wat}</p>
+        <h4 style="font-size:14px;margin-bottom:8px">Wat kun je na deze les?</h4>
+        <ul style="list-style:none;padding:0">
+          ${l.overzicht.kunnen.map(k=>`<li style="padding:6px 0 6px 24px;position:relative;font-size:14px"><span style="position:absolute;left:0;color:var(--green);font-weight:700">✓</span> ${k}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sectie 2: Startactiviteit -->
+    <div class="section-card">
+      <div class="head">
+        <div class="badge">2</div>
+        <h2>Startactiviteit</h2>
+        <span class="time">5 min</span>
+      </div>
+      <div class="body">
+        <div class="start-card">
+          <h4>${l.start.titel}</h4>
+          <p>${l.start.tekst}</p>
+        </div>
+        ${renderQuiz(l.id,l.start.quiz)}
+      </div>
+    </div>
+
+    <!-- Sectie 3: Doe-opdrachten -->
+    <div class="section-card">
+      <div class="head">
+        <div class="badge">3</div>
+        <h2>Doe-opdrachten</h2>
+        <span class="time">40-45 min</span>
+      </div>
+      <div class="body">
+        ${l.taken.map((t,i)=>renderTask(l.id,i,t)).join("")}
+      </div>
+    </div>
+
+    <!-- Sectie 4: Check & reflectie -->
+    <div class="section-card">
+      <div class="head">
+        <div class="badge">4</div>
+        <h2>Check & reflectie</h2>
+        <span class="time">5-10 min</span>
+      </div>
+      <div class="body">
+        <h4 style="font-size:14px;margin-bottom:10px">Hoe ging het met deze les?</h4>
+        <div class="self-rating" id="rating-${l.id}">
+          ${["😕 Lastig","🤔 Redelijk","😊 Goed","🚀 Topfit!"].map((t,i)=>{
+            const active=STATE.progress[`rating-${l.id}`]===i?"active":"";
+            return `<button class="${active}" onclick="setRating(${l.id},${i})">${t}</button>`;
+          }).join("")}
+        </div>
+
+        <h4 style="font-size:14px;margin:20px 0 10px">Reflectievragen</h4>
+        ${l.reflectie.vragen.map((v,i)=>`
+          <div class="reflect-q">
+            <label>${v}</label>
+            <textarea id="ref-${l.id}-${i}" placeholder="Typ kort je antwoord..." onblur="saveReflection(${l.id},${i},this.value)">${(STATE.reflections[`${l.id}-${i}`]||"")}</textarea>
+          </div>
+        `).join("")}
+
+        <button class="btn btn-block" onclick="markLessonDone(${l.id})" style="margin-top:18px">
+          ${done?"✓ Les afgerond — klik om te resetten":"✓ Les afronden"}
+        </button>
+        ${done?'<div class="complete-banner"><div class="ico">🎉</div><div><h3>Les afgerond!</h3><div style="font-size:13px;opacity:.9">Mooi werk. Door naar de volgende les.</div></div></div>':""}
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      ${l.id>1?`<button class="btn btn-secondary" onclick="showView('lesson',${l.id-1})">← Vorige les</button>`:'<span></span>'}
+      ${l.id<20?`<button class="btn" onclick="showView('lesson',${l.id+1})">Volgende les →</button>`:'<button class="btn" onclick="showView(\'examenbank\')">Naar examenbank →</button>'}
+    </div>
+  `;
+  document.getElementById("content").innerHTML=html;
+  setupDragDrop();
+}
+
+function renderQuiz(lid,q){
+  const k=`q-${lid}`;
+  const ans=STATE.progress[k];
+  let html=`<div class="quiz">
+    <div class="q">${q.vraag}</div>
+    <div class="opts">`;
+  q.opts.forEach((opt,i)=>{
+    let cls="opt";
+    if(ans!==undefined){
+      cls+=" disabled";
+      if(i===q.correct)cls+=" correct";
+      if(i===ans&&i!==q.correct)cls+=" wrong";
+    }
+    html+=`<button class="${cls}" onclick="answerQuiz('${k}',${i},${q.correct})" ${ans!==undefined?"disabled":""}>${String.fromCharCode(65+i)}. ${opt}</button>`;
+  });
+  html+=`</div>`;
+  if(ans!==undefined){
+    const ok=ans===q.correct;
+    html+=`<div class="feedback show ${ok?'ok':'no'}"><b>${ok?"✓ Goed!":"✗ Helaas."}</b> ${q.uitleg}</div>`;
+  }
+  html+=`</div>`;
+  return html;
+}
+
+function renderTask(lid,idx,t){
+  const k=`task-${lid}-${idx}`;
+  const uploaded=STATE.progress[`up-${lid}-${idx}`];
+  let html=`<div class="task">
+    <div class="task-head">
+      <h3><span class="tnum">${idx+1}</span> ${t.titel} ${t.toetsterm?`<span class="toetsterm">📋 ${t.toetsterm}</span>`:""}</h3>
+    </div>
+    <div class="task-body">
+      <div class="task-context">${t.context}</div>
+      <h4 class="sub">📌 Werkinstructie</h4>
+      <ol class="steps">${t.stappen.map(s=>`<li>${s}</li>`).join("")}</ol>
+      <div class="result"><b>✅ Resultaat:</b> ${t.resultaat}</div>
+      <div class="examtip"><span class="ico">💡</span><div><b>Examentip</b>${t.examtip}</div></div>`;
+
+  // Mini-quiz binnen taak
+  if(t.miniquiz){
+    html+=`<h4 class="sub">🎯 Mini-quiz</h4>`;
+    t.miniquiz.forEach((mq,mi)=>{
+      const mk=`miniq-${lid}-${idx}-${mi}`;
+      html+=renderQuiz(mk.replace("miniq-","mq-"),{vraag:mq.q,opts:mq.opts,correct:mq.correct,uitleg:""}).replace(`q-${mk.replace('miniq-','mq-')}`,mk);
+      // simpler: build inline
+    });
+    // Eigenlijk gewoon nieuwe versie:
+    html=html.split("<h4 class=\"sub\">🎯 Mini-quiz</h4>")[0]+`<h4 class="sub">🎯 Mini-quiz</h4>`;
+    t.miniquiz.forEach((mq,mi)=>{
+      const mk=`mq-${lid}-${idx}-${mi}`;
+      const ans=STATE.progress[mk];
+      html+=`<div class="quiz" style="margin-bottom:10px"><div class="q">${mi+1}. ${mq.q}</div><div class="opts">`;
+      mq.opts.forEach((opt,oi)=>{
+        let cls="opt";
+        if(ans!==undefined){cls+=" disabled";if(oi===mq.correct)cls+=" correct";if(oi===ans&&oi!==mq.correct)cls+=" wrong";}
+        html+=`<button class="${cls}" onclick="answerQuiz('${mk}',${oi},${mq.correct})" ${ans!==undefined?"disabled":""}>${String.fromCharCode(65+oi)}. ${opt}</button>`;
+      });
+      html+=`</div></div>`;
+    });
+  }
+
+  // Checklist
+  if(t.checklist){
+    html+=`<h4 class="sub">📝 Checklist</h4><div class="checklist">`;
+    t.checklist.forEach((c,ci)=>{
+      const ck=`chk-${lid}-${idx}-${ci}`;
+      const checked=STATE.checks[ck]?"checked":"";
+      html+=`<label class="checkitem"><input type="checkbox" ${checked} onchange="toggleCheck('${ck}',this.checked)"><span>${c}</span></label>`;
+    });
+    html+=`</div>`;
+  }
+
+  // Upload zone met echte metadata
+  const upInfo = (typeof uploaded==='object' && uploaded!==null) ? uploaded : (uploaded?{name:uploaded,size:0,type:'?',date:''}:null);
+  let uploadDisplay='Sleep je bestand hierheen of klik om te uploaden<br><small>Word, Excel, PowerPoint, PDF, JPG/PNG &middot; max 5 MB</small>';
+  if(upInfo){
+    const sizeKb=upInfo.size?Math.round(upInfo.size/1024):'?';
+    const dateStr=upInfo.date?new Date(upInfo.date).toLocaleString('nl-NL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+    uploadDisplay=`<b>${upInfo.name}</b><br><small>${sizeKb} KB &middot; ingeleverd op ${dateStr}</small><br><a href="javascript:void(0)" onclick="removeUpload(${lid},${idx},event)" style="color:var(--rocva-red);font-size:12px;text-decoration:underline">verwijderen en opnieuw uploaden</a>`;
+  }
+  html+=`<h4 class="sub">📤 Lever je werk in</h4>
+    <div class="upload-zone ${upInfo?'uploaded':''}" data-lid="${lid}" data-idx="${idx}" onclick="simUpload(${lid},${idx})">
+      <span class="ico">${upInfo?'✅':'📁'}</span>
+      ${uploadDisplay}
+    </div>
+    <div style="margin-top:8px;text-align:center">
+      <button onclick="openClassroomSubmit(${lid},${idx+1},'${t.titel.replace(/'/g,"\\'")}');return false"
+        style="background:#1a73e8;color:white;border:none;padding:8px 16px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Inleveren via Google Classroom
+      </button>
+    </div>`;
+
+  html+=`</div></div>`;
+  return html;
+}
+
+/* ===== INTERACTIVITY ===== */
+function answerQuiz(k,ans,correct){
+  STATE.progress[k]=ans;
+  saveState();
+  // Re-render current lesson
+  const m=document.getElementById("crumbs").textContent;
+  if(m.startsWith("Blok")){
+    const lid=parseInt(document.getElementById("pageTitle").textContent.match(/Les (\d+)/)[1]);
+    renderLesson(LESSONS.find(x=>x.id===lid));
+  }
+}
+function toggleCheck(k,v){STATE.checks[k]=v;saveState()}
+function setRating(lid,r){
+  STATE.progress[`rating-${lid}`]=r;saveState();
+  document.querySelectorAll(`#rating-${lid} button`).forEach((b,i)=>b.classList.toggle("active",i===r));
+}
+function saveReflection(lid,i,v){STATE.reflections[`${lid}-${i}`]=v;saveState()}
+function markLessonDone(lid){
+  const k=`done-${lid}`;
+  // Als al afgerond → toggle uit (reset)
+  if(STATE.progress[k]){
+    delete STATE.progress[k];
+    saveState();
+    buildSidebar();
+    renderLesson(LESSONS.find(x=>x.id===lid));
+    return;
+  }
+  // Anders: check of er upload-opdrachten zijn die nog niet ingeleverd zijn
+  const lesson=LESSONS.find(x=>x.id===lid);
+  if(lesson&&lesson.taken){
+    const uploadTaken=[];
+    lesson.taken.forEach((t,idx)=>{
+      // Een opdracht heeft een upload-vereiste als er een 'resultaat' is dat een bestand impliceert
+      const isUploadTask=detectExpectedType(t)!==null
+        ||/\b(opslaan|sla op|inleveren|bestand|document|presentatie)\b/i.test(t.resultaat||'');
+      if(isUploadTask){
+        const ingeleverd=STATE.progress[`up-${lid}-${idx}`];
+        if(!ingeleverd) uploadTaken.push(`Opdracht ${idx+1}: ${t.titel}`);
+      }
+    });
+    if(uploadTaken.length>0){
+      const ok=confirm(
+        `⚠️ Je hebt nog niet alle bestanden ingeleverd voor deze les.\n\n`+
+        `Mist:\n• `+uploadTaken.join('\n• ')+
+        `\n\nWeet je zeker dat je de les wilt afronden zonder in te leveren?`
+      );
+      if(!ok) return;
+    }
+  }
+  STATE.progress[k]="done";
+  saveState();
+  buildSidebar();
+  renderLesson(lesson);
+}
+function isLessonDone(lid){return STATE.progress[`done-${lid}`]==="done"}
+function simUpload(lid,idx){
+  // Maak (of hergebruik) een verborgen file input
+  let input=document.getElementById('hiddenFileInput');
+  if(!input){
+    input=document.createElement('input');
+    input.type='file';
+    input.id='hiddenFileInput';
+    input.style.display='none';
+    input.accept='.docx,.doc,.xlsx,.xls,.pptx,.ppt,.pdf,.jpg,.jpeg,.png';
+    document.body.appendChild(input);
+  }
+  // Reset zodat dezelfde file opnieuw kan worden gekozen
+  input.value='';
+  input.onchange=function(e){
+    const file=e.target.files[0];
+    if(file) processUpload(lid,idx,file);
+  };
+  input.click();
+}
+
+// Centrale validatie + opslag — gebruikt door file picker EN drag-and-drop
+function processUpload(lid,idx,file){
+  // Validatie 1: bestand mag niet leeg zijn
+  if(file.size<1024){
+    alert(`❌ Dit bestand is te klein (${file.size} bytes).\n\nEen leeg bestand inleveren mag niet. Werk eerst de opdracht uit, sla het bestand op en probeer dan opnieuw.`);
+    return false;
+  }
+  // Validatie 2: bestand mag niet te groot zijn (5 MB grens voor browser-opslag)
+  if(file.size>5*1024*1024){
+    alert(`❌ Dit bestand is te groot (${(file.size/1024/1024).toFixed(1)} MB).\n\nMaximum is 5 MB. Comprimeer eventueel afbeeldingen of splits het document op.`);
+    return false;
+  }
+  // Validatie 3: bestandstype moet kloppen
+  const validExt=/\.(docx?|xlsx?|pptx?|pdf|jpe?g|png)$/i;
+  if(!validExt.test(file.name)){
+    alert(`❌ Bestandstype "${file.name.split('.').pop()}" wordt niet geaccepteerd.\n\nToegestaan: Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PDF, JPG/PNG.`);
+    return false;
+  }
+  // Validatie 4: bestandstype matcht (als opdracht een specifieke verwachting heeft)
+  const lesson=LESSONS.find(x=>x.id===lid);
+  const taak=lesson&&lesson.taken?lesson.taken[idx]:null;
+  const expected=detectExpectedType(taak);
+  if(expected){
+    const ext=file.name.split('.').pop().toLowerCase();
+    const matchMap={
+      word:['doc','docx'],
+      excel:['xls','xlsx'],
+      powerpoint:['ppt','pptx']
+    };
+    const allowed=matchMap[expected]||[];
+    if(allowed.length&&!allowed.includes(ext)){
+      const ok=confirm(`⚠️ Deze opdracht vraagt om een ${expected.toUpperCase()}-bestand (.${allowed.join(' of .')}).\n\nJouw bestand is .${ext}. Toch inleveren?`);
+      if(!ok) return false;
+    }
+  }
+  // Sla op als object met metadata (backward compat: oude entries waren strings)
+  STATE.progress[`up-${lid}-${idx}`]={
+    name:file.name,
+    size:file.size,
+    type:file.type||'onbekend',
+    date:new Date().toISOString()
+  };
+  saveState();
+  renderLesson(lesson);
+  return true;
+}
+
+// Drag-and-drop activeren ná elke render van een upload-zone
+function setupDragDrop(){
+  document.querySelectorAll('.upload-zone[data-lid]').forEach(zone=>{
+    if(zone.dataset.dragSetup) return;
+    zone.dataset.dragSetup='1';
+    const lid=parseInt(zone.dataset.lid);
+    const idx=parseInt(zone.dataset.idx);
+    ['dragenter','dragover'].forEach(ev=>{
+      zone.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();zone.classList.add('dragover')});
+    });
+    ['dragleave','drop'].forEach(ev=>{
+      zone.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();zone.classList.remove('dragover')});
+    });
+    zone.addEventListener('drop',e=>{
+      const file=e.dataTransfer.files&&e.dataTransfer.files[0];
+      if(file) processUpload(lid,idx,file);
+    });
+  });
+}
+
+// Bepaal verwacht bestandstype op basis van opdracht-context
+function detectExpectedType(taak){
+  if(!taak) return null;
+  const tekst=(taak.titel+' '+(taak.context||'')+' '+(taak.stappen||[]).join(' ')+' '+(taak.resultaat||'')).toLowerCase();
+  if(/\b(word|\.docx|wordbestand|worddocument)\b/.test(tekst)) return 'word';
+  if(/\b(excel|\.xlsx|excelbestand|spreadsheet)\b/.test(tekst)) return 'excel';
+  if(/\b(powerpoint|ppt|presentatie|\.pptx)\b/.test(tekst)) return 'powerpoint';
+  return null;
+}
+
+// Verwijder een ingeleverd bestand
+function removeUpload(lid,idx,e){
+  if(e){e.stopPropagation()}
+  if(!confirm('Weet je zeker dat je deze inlevering wilt verwijderen?')) return;
+  delete STATE.progress[`up-${lid}-${idx}`];
+  saveState();
+  renderLesson(LESSONS.find(x=>x.id===lid));
+}
+
+/* ===== DOCENT VIEW ===== */
+function renderDocent(){
+  const totalDone=Object.keys(STATE.progress).filter(k=>k.startsWith("done-")&&STATE.progress[k]==="done").length;
+  const uploads=Object.keys(STATE.progress).filter(k=>k.startsWith("up-")).length;
+  const quizzes=Object.keys(STATE.progress).filter(k=>k.startsWith("q-")||k.startsWith("mq-")).length;
+  let html=`
+    <div style="background:#fff;border:1px solid var(--rocva-grey-200);border-radius:12px;padding:20px;margin-bottom:20px">
+      <h2 style="margin-bottom:6px">👨‍🏫 Docentdashboard (demo)</h2>
+      <p style="color:var(--rocva-grey-600);font-size:14px">Hieronder zie je een mock-up van wat docenten zien. In een live versie staan hier alle studenten van je klas met hun voortgang.</p>
+    </div>
+    <div class="docent-grid">
+      <div class="stat-card"><div class="label">Lessen afgerond</div><div class="value">${totalDone}/16</div><div class="sub">Demo student</div></div>
+      <div class="stat-card"><div class="label">Quizzen gedaan</div><div class="value">${quizzes}</div><div class="sub">Inclusief mini-quizzes</div></div>
+      <div class="stat-card"><div class="label">Inleveringen</div><div class="value">${uploads}</div><div class="sub">Wachten op feedback</div></div>
+      <div class="stat-card"><div class="label">Klaar voor examen</div><div class="value">${Math.round(totalDone/16*100)}%</div><div class="sub">≥80% aanbevolen</div></div>
+    </div>
+
+    <h3 style="margin-bottom:12px;font-size:16px">Klassenoverzicht (demo-data)</h3>
+    <table class="toetsterm-table">
+      <thead><tr><th>Student</th><th>Voortgang</th><th>Laatste activiteit</th><th>Examenklaar</th></tr></thead>
+      <tbody>
+        <tr><td><b>${STATE.user.name||"Demo Student"}</b> (jij)</td><td><div class="progress-bar" style="width:140px"><div class="fill" style="width:${totalDone/16*100}%"></div></div></td><td>Net actief</td><td>${totalDone>=13?"✅ Ja":"🟡 Bijna"}</td></tr>
+        <tr><td>Layla A.</td><td><div class="progress-bar" style="width:140px"><div class="fill" style="width:88%"></div></div></td><td>2 uur geleden</td><td>✅ Ja</td></tr>
+        <tr><td>Mohammed K.</td><td><div class="progress-bar" style="width:140px"><div class="fill" style="width:75%"></div></div></td><td>Gisteren</td><td>🟡 Bijna</td></tr>
+        <tr><td>Sanne B.</td><td><div class="progress-bar" style="width:140px"><div class="fill" style="width:50%"></div></div></td><td>3 dagen</td><td>🔴 Nog niet</td></tr>
+        <tr><td>Yusuf D.</td><td><div class="progress-bar" style="width:140px"><div class="fill" style="width:100%"></div></div></td><td>1 uur geleden</td><td>✅ Ja</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:24px;margin-bottom:12px;font-size:16px">Inzicht per toetsterm</h3>
+    <p style="color:var(--rocva-grey-600);font-size:14px;margin-bottom:14px">Welke toetstermen scoren slecht in de klas? Hier zie je waar je eventueel klassikaal extra aandacht aan kunt besteden.</p>
+    <table class="toetsterm-table">
+      <thead><tr><th>Toetsterm</th><th>Onderwerp</th><th>Klasgemiddelde</th><th>Actie</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill">8.3</span></td><td>Excel formules + absolute verwijzing</td><td>56%</td><td><b style="color:var(--rocva-red)">Klassikaal herhalen</b></td></tr>
+        <tr><td><span class="pill">7.6</span></td><td>Word samenvoegbewerking</td><td>62%</td><td><b style="color:var(--orange)">Aandacht</b></td></tr>
+        <tr><td><span class="pill">9.4</span></td><td>PowerPoint overgangseffecten</td><td>71%</td><td>OK</td></tr>
+        <tr><td><span class="pill">3.4</span></td><td>Phishing herkennen</td><td>89%</td><td><b style="color:var(--green)">Top!</b></td></tr>
+      </tbody>
+    </table>
+  `;
+  document.getElementById("content").innerHTML=html;
+}
+
+/* ===== MOBIEL MENU ===== */
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open");document.getElementById("backdrop").classList.toggle("show")}
+function closeMenu(){document.getElementById("sidebar").classList.remove("open");document.getElementById("backdrop").classList.remove("show")}
+
+/* ===== AUTOSTART ===== */
+if(STATE.user){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.add("active");
+  initApp();
+}
+
+</script>
+</body>
+</html>
